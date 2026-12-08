@@ -353,6 +353,11 @@ $mid: #6b7280;
       transition: color .2s ease;
       &:hover { color: #ffffff; }
     }
+    a {
+      color: $gl;
+      font-weight: 700;
+      &:hover { color: #ffffff; }
+    }
   }
 
   // ── Footer ────────────────────────────────────────────

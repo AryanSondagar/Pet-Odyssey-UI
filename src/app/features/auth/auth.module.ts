@@ -4,9 +4,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../../shared/shared.module';
 import { AuthRoutingModule } from './auth-routing.module';
 import { UserloginComponent } from './login/userlogin.component';
+import { PasswordResetComponent } from './password-reset/password-reset.component';
 
 @NgModule({
-  declarations: [UserloginComponent],
+  declarations: [UserloginComponent, PasswordResetComponent],
   imports: [
     CommonModule,
     FormsModule,

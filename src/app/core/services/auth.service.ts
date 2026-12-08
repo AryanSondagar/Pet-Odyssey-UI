@@ -103,6 +103,16 @@ export class UserService {
     });
   }
 
+  requestPasswordReset(email: string): Observable<void> {
+    return this.http.post<void>(`${this.authUrl}/forgot-password`, { email });
+  }
+
+  resetPassword(token: string, password: string): Observable<void> {
+    return this.http.post<void>(`${this.authUrl}/reset-password`, { token, password }).pipe(
+      tap(() => this.clearLocalSession())
+    );
+  }
+
   refreshSession(): Observable<AuthResponse> {
     if (!this.refreshRequest) {
       this.refreshRequest = this.http

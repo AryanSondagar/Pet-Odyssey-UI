@@ -15,7 +15,7 @@ export class AuthInterceptor implements HttpInterceptor {
     }
 
     const credentialledRequest = req.clone({ withCredentials: true });
-    const isAuthEndpoint = /\/api\/auth\/(login|register|refresh|logout)$/.test(req.url);
+    const isAuthEndpoint = /\/api\/auth\/(login|register|refresh|logout|forgot-password|reset-password)$/.test(req.url);
     const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
 
     const request$ = isMutation
