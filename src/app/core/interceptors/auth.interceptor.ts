@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Observable, catchError, switchMap, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { UserService } from '../services/auth.service';
+import { isCsrfError, UserService } from '../services/auth.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -18,33 +18,29 @@ export class AuthInterceptor implements HttpInterceptor {
     const isAuthEndpoint = /\/api\/auth\/(login|register|refresh|logout|forgot-password|reset-password)$/.test(req.url);
     const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
 
-    const request$ = isMutation
-      ? this.userService.getCsrfToken().pipe(
-          switchMap((csrfToken) => next.handle(
-            credentialledRequest.clone({
-              setHeaders: { 'X-CSRF-Token': csrfToken }
-            })
-          ))
-        )
+    const sendWithCsrf = (csrfToken: string) => next.handle(credentialledRequest.clone({
+      setHeaders: { 'X-CSRF-Token': csrfToken }
+    }));
+    const sendMutation = (csrfToken: string) => sendWithCsrf(csrfToken).pipe(
+      catchError((error) => {
+        if (!isCsrfError(error)) return throwError(() => error);
+
+        this.userService.invalidateCsrfToken(csrfToken);
+        return this.userService.getCsrfToken().pipe(switchMap(sendWithCsrf));
+      })
+    );
+    const send = () => isMutation
+      ? this.userService.getCsrfToken().pipe(switchMap(sendMutation))
       : next.handle(credentialledRequest);
 
-    return request$.pipe(
+    return send().pipe(
       catchError((error) => {
         if (error.status !== 401 || isAuthEndpoint) {
           return throwError(() => error);
         }
 
         return this.userService.refreshSession().pipe(
-          switchMap(() => isMutation
-            ? this.userService.getCsrfToken().pipe(
-                switchMap((csrfToken) => next.handle(
-                  credentialledRequest.clone({
-                    setHeaders: { 'X-CSRF-Token': csrfToken }
-                  })
-                ))
-              )
-            : next.handle(credentialledRequest)
-          ),
+          switchMap(send),
           catchError((refreshError) => {
             this.userService.clearLocalSession();
             return throwError(() => refreshError);

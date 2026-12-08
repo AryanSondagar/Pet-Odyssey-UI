@@ -21,6 +21,9 @@ interface CsrfResponse {
   csrfToken: string;
 }
 
+export const isCsrfError = (error: { status?: number; error?: { message?: string } }): boolean =>
+  error.status === 403 && error.error?.message === 'CSRF token missing or invalid';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -90,9 +93,11 @@ export class UserService {
         }
       },
       error: (err) => {
-        this.isLoginError.emit(true);
+        this.isLoginError.emit(err.status === 401);
         if (err.status === 401) {
           this.alert.ShowError('Invalid email or password');
+        } else if (isCsrfError(err)) {
+          this.alert.ShowError('Sign-in could not verify your session. Check that your browser allows cookies for Pet Odyssey.');
         } else if (err.status === 404) {
           this.alert.ShowError('User does not exist');
         } else {
@@ -148,6 +153,10 @@ export class UserService {
         );
     }
     return this.csrfTokenRequest;
+  }
+
+  invalidateCsrfToken(rejectedToken: string): void {
+    if (this.csrfToken === rejectedToken) this.csrfToken = null;
   }
 
   restoreSession(): Observable<boolean> {
