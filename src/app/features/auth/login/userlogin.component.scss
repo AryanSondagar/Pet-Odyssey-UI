@@ -129,6 +129,21 @@ $mid: #6b7280;
   }
 
   // ── Portal header ─────────────────────────────────────
+  .portal-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin-bottom: 16px;
+    color: $gl;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid $gl; outline-offset: 4px; }
+  }
+
   .portal-header {
     display: flex; align-items: center; gap: 16px;
     margin-bottom: 28px;

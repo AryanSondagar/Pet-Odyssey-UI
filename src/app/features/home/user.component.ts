@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdoptionService } from '@core/services/adoption.service';
 import { CourseService } from '@core/services/course.service';
@@ -10,6 +10,16 @@ import { environment } from 'src/environments/environment';
 
 declare var gsap: any;
 declare var ScrollTrigger: any;
+
+interface TrainingPlan {
+  category: string;
+  tier: string;
+  title: string;
+  icon: string;
+  features: string[];
+  featured?: boolean;
+  startingPrice?: number;
+}
 
 @Component({
   selector: 'app-user',
@@ -29,7 +39,45 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
   adopt: any;
   Product: MarketplaceForm[] = [];
   seminars: Course[] = [];
-  selectedCourse?: Course;
+  selectedTrainingPlan?: TrainingPlan;
+  scheduleStatus: 'loading' | 'ready' | 'error' = 'loading';
+  readonly trainingPlans: TrainingPlan[] = [
+    {
+      category: 'Without Dog (Observe)',
+      tier: 'Observe',
+      title: 'Without Dog',
+      icon: '👁️',
+      features: [
+        'Group seminar with The Dog Daddy',
+        'Observe training techniques live',
+        'Learn techniques to take home',
+      ],
+    },
+    {
+      category: 'Group Seminar',
+      tier: 'Group',
+      title: 'Bring Your Dog',
+      icon: '🐕',
+      featured: true,
+      features: [
+        'Group seminar with The Dog Daddy',
+        'Practice alongside your dog',
+        'Individual attention per dog',
+      ],
+    },
+    {
+      category: 'Private Training',
+      tier: 'Private',
+      title: 'Exclusive 1-on-1',
+      icon: '⭐',
+      features: [
+        'Private session with The Dog Daddy',
+        'Covers all dogs you own',
+        'Flexible scheduling in select cities',
+      ],
+    },
+  ];
+  @ViewChild('schedulePanel') private schedulePanel?: ElementRef<HTMLElement>;
   selectedProduct?: MarketplaceForm;
   selectedPet?: AdoptionForm;
 
@@ -46,10 +94,7 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.courseService.getAllCourses().subscribe({
-      next: (data) => { this.seminars = data?.data ?? []; },
-      error: (err) => console.error('Course list load failed', err),
-    });
+    this.loadSeminars();
 
     this.ProductService.getAllProduct().subscribe({
       next: (data) => {
@@ -135,7 +180,6 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     this.animateAbout();
     this.animateProducts();
     this.animateServices();
-    this.animatePricing();
     this.animatePets();
     this.animateGallery();
     this.animateTestimonials();
@@ -235,20 +279,6 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  // ── Pricing Cards ───────────────────────────────────────────────────────
-  private animatePricing(): void {
-    gsap.from('#sched-chips', {
-      opacity: 0, y: 30, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: '#sched-chips', start: 'top 85%' }
-    });
-
-    gsap.to(['#pc-0', '#pc-1', '#pc-2'], {
-      opacity: 1, y: 0, stagger: 0.2, duration: 0.9,
-      ease: 'back.out(1.3)',
-      scrollTrigger: { trigger: '.pricing-grid', start: 'top 82%' }
-    });
-  }
-
   // ── Pet Cards ───────────────────────────────────────────────────────────
   private animatePets(): void {
     const petCards = gsap.utils.toArray('.adopt-reel .gsap-pet-card');
@@ -307,15 +337,39 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     this.route.navigate(['/product', productId]);
   }
 
-  selectSeminar(seminar: Course) {
-    if (!seminar._id) return;
-    this.courseService.getCourseById(seminar._id).subscribe({
-      next: (res: any) => {
-        this.selectedCourse = res.data;
-        this.route.navigate(['/training', res.data?._id ?? seminar._id]);
+  loadSeminars(): void {
+    this.scheduleStatus = 'loading';
+    this.courseService.getAllCourses().subscribe({
+      next: ({ data }) => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        this.seminars = (data ?? [])
+          .filter((seminar) => seminar._id && new Date(seminar.courseDate) >= today)
+          .sort((first, second) => new Date(first.courseDate).getTime() - new Date(second.courseDate).getTime());
+        for (const plan of this.trainingPlans) {
+          const prices = this.sessionsFor(plan).map((seminar) => seminar.price);
+          plan.startingPrice = prices.length ? Math.min(...prices) : undefined;
+        }
+        this.scheduleStatus = 'ready';
       },
-      error: (err) => console.error(err),
+      error: () => this.scheduleStatus = 'error',
     });
+  }
+
+  get visibleSeminars(): Course[] {
+    return this.selectedTrainingPlan ? this.sessionsFor(this.selectedTrainingPlan) : this.seminars;
+  }
+
+  showTrainingSchedule(plan?: TrainingPlan): void {
+    this.selectedTrainingPlan = plan;
+    const panel = this.schedulePanel?.nativeElement;
+    panel?.focus({ preventScroll: true });
+    panel?.scrollIntoView({ block: 'start' });
+  }
+
+  private sessionsFor(plan: TrainingPlan): Course[] {
+    const category = plan.category.toLowerCase();
+    return this.seminars.filter((seminar) => seminar.category.trim().toLowerCase() === category);
   }
 
   adoptPet(pet: AdoptionForm) {

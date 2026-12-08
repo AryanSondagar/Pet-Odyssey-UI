@@ -253,62 +253,68 @@
       <div class="sec-line sec-line--light"></div>
     </div>
 
-    <!-- Schedule chips -->
-    <div class="sched-chips" id="sched-chips">
-      <ng-container *ngIf="seminars.length > 0; else noSem">
-        <button class="sched-chip" *ngFor="let s of seminars" (click)="selectSeminar(s)">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          {{ s.city }}, {{ s.state }} — {{ s.courseDate | date:'MMM d, y' }}
-        </button>
-      </ng-container>
-      <ng-template #noSem><p class="no-sem">No seminars scheduled at the moment — check back soon.</p></ng-template>
-    </div>
-
-    <!-- Pricing grid -->
     <div class="pricing-grid">
-      <div class="price-card gsap-price" id="pc-0">
-        <div class="pc-icon">👁️</div>
-        <div class="pc-tier">Observe</div>
-        <h3 class="pc-plan">Without Dog</h3>
-        <div class="pc-price"><sup>$</sup><span>100</span><sub>/session</sub></div>
+      <article class="price-card" *ngFor="let plan of trainingPlans" [class.price-card--hi]="plan.featured">
+        <div class="pc-card-top">
+          <span class="pc-icon" aria-hidden="true">{{ plan.icon }}</span>
+          <span *ngIf="plan.featured" class="pc-popular">Most popular</span>
+        </div>
+        <p class="pc-tier">{{ plan.tier }}</p>
+        <h3 class="pc-plan">{{ plan.title }}</h3>
+        <div class="pc-price" *ngIf="plan.startingPrice !== undefined">
+          <span>From</span>
+          <strong>{{ plan.startingPrice | currency:'INR':'symbol':'1.0-2' }}</strong>
+          <span>per session</span>
+        </div>
         <ul class="pc-feats">
-          <li><span class="chk">✓</span>Group Seminar with The Dog Daddy</li>
-          <li><span class="chk">✓</span>Observe training techniques live</li>
-          <li><span class="chk">✓</span>Learn techniques to take home</li>
-          <li><span class="chk">✓</span>Easy online booking</li>
+          <li *ngFor="let feature of plan.features">
+            <span class="chk" aria-hidden="true">✓</span>{{ feature }}
+          </li>
         </ul>
-        <a href="#" class="pc-btn pc-btn--out magnetic-btn">Sign Up to Observe</a>
-      </div>
-
-      <div class="price-card price-card--hi gsap-price" id="pc-1">
-        <div class="pc-popular"><span class="pc-popular-pulse"></span>Most Popular</div>
-        <div class="pc-icon">🐕</div>
-        <div class="pc-tier">Group</div>
-        <h3 class="pc-plan">Bring Your Dog</h3>
-        <div class="pc-price"><sup>$</sup><span>400</span><sub>/session</sub></div>
-        <ul class="pc-feats">
-          <li><span class="chk">✓</span>Group seminar with The Dog Daddy</li>
-          <li><span class="chk">✓</span>Practice alongside your dog</li>
-          <li><span class="chk">✓</span>Individual attention per dog</li>
-          <li><span class="chk">✓</span>Easy online booking</li>
-        </ul>
-        <a href="#" class="pc-btn pc-btn--solid magnetic-btn">Sign Up Now</a>
-      </div>
-
-      <div class="price-card gsap-price" id="pc-2">
-        <div class="pc-icon">⭐</div>
-        <div class="pc-tier">Private</div>
-        <h3 class="pc-plan">Exclusive 1-on-1</h3>
-        <div class="pc-price"><sup>$</sup><span>1500</span><sub>/session</sub></div>
-        <ul class="pc-feats">
-          <li><span class="chk">✓</span>Private session with The Dog Daddy</li>
-          <li><span class="chk">✓</span>Covers all dogs you own</li>
-          <li><span class="chk">✓</span>Customized & flexible schedule</li>
-          <li><span class="chk">✓</span>Select cities only</li>
-        </ul>
-        <a href="#" class="pc-btn pc-btn--out magnetic-btn">Sign Up for Private</a>
-      </div>
+        <button type="button" class="pc-btn" [class.pc-btn--solid]="plan.featured"
+          [attr.aria-pressed]="selectedTrainingPlan === plan" aria-controls="training-schedule"
+          (click)="showTrainingSchedule(plan)">
+          View {{ plan.tier | lowercase }} sessions <span aria-hidden="true">↓</span>
+        </button>
+      </article>
     </div>
+
+    <section class="training-schedule" id="training-schedule" #schedulePanel tabindex="-1"
+      aria-labelledby="training-schedule-title">
+      <div class="schedule-header">
+        <h3 id="training-schedule-title">Upcoming sessions</h3>
+        <button *ngIf="selectedTrainingPlan" type="button" class="schedule-action" (click)="showTrainingSchedule()">
+          Show all sessions
+        </button>
+      </div>
+      <p *ngIf="selectedTrainingPlan" class="schedule-filter" role="status">{{ selectedTrainingPlan.title }}</p>
+
+      <ng-container [ngSwitch]="scheduleStatus">
+        <p *ngSwitchCase="'loading'" class="no-sem" role="status">Loading training sessions…</p>
+        <div *ngSwitchCase="'error'">
+          <p class="no-sem" role="status">We couldn’t load the training schedule.</p>
+          <button type="button" class="schedule-action" (click)="loadSeminars()">Try again</button>
+        </div>
+        <ng-container *ngSwitchCase="'ready'">
+          <ng-container *ngIf="visibleSeminars as sessions">
+            <ul *ngIf="sessions.length; else noSessions" class="session-list">
+              <li *ngFor="let session of sessions">
+                <a class="session-link" [routerLink]="['/training', session._id]">
+                  <span>
+                    <strong>{{ session.city }}, {{ session.state }}</strong>
+                    <span class="session-details">{{ session.category }} · {{ session.courseDate | date:'MMM d, y' }}</span>
+                  </span>
+                  <span class="session-price">{{ session.price | currency:'INR':'symbol':'1.0-2' }} <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
+            <ng-template #noSessions>
+              <p class="no-sem" role="status">{{ selectedTrainingPlan ? 'No upcoming sessions for this program.' : 'No upcoming training sessions are scheduled.' }} Check back soon.</p>
+            </ng-template>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </section>
   </div>
 
   <div class="tr-wave-bot"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,0 1080,80 1440,40 L1440,80 L0,80 Z" fill="white"/></svg></div>
