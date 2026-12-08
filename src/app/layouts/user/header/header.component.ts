@@ -61,7 +61,9 @@ export class HeaderComponent {
   }
   openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
     this.dialog.open(OpenDialogComponent, {
-      width: '255px',
+      width: '360px',
+      maxWidth: 'calc(100vw - 32px)',
+      panelClass: 'logout-dialog',
       enterAnimationDuration,
       exitAnimationDuration,
     });

@@ -53,6 +53,31 @@ body.dark-theme {
   color: #e8efe9;
 }
 
+.logout-dialog {
+  --mdc-dialog-container-color: #f8faf9;
+  --mdc-dialog-container-shape: 20px;
+  --mdc-dialog-subhead-color: #122415;
+  --mdc-dialog-supporting-text-color: #42574a;
+  --mdc-filled-button-container-color: #31603f;
+  --mdc-filled-button-label-text-color: #fff;
+  --mat-filled-button-state-layer-color: #fff;
+  --mdc-outlined-button-outline-color: #819b88;
+  --mdc-outlined-button-label-text-color: #243e2b;
+  --mat-outlined-button-state-layer-color: #243e2b;
+}
+
+body.dark-theme .logout-dialog {
+  --mdc-dialog-container-color: #101c12;
+  --mdc-dialog-subhead-color: #f2f6f2;
+  --mdc-dialog-supporting-text-color: #c9d8cb;
+  --mdc-filled-button-container-color: #9cdda9;
+  --mdc-filled-button-label-text-color: #122415;
+  --mat-filled-button-state-layer-color: #122415;
+  --mdc-outlined-button-outline-color: #76967c;
+  --mdc-outlined-button-label-text-color: #c9d8cb;
+  --mat-outlined-button-state-layer-color: #c9d8cb;
+}
+
 body.dark-theme .stats-bar,
 body.dark-theme .products-sec,
 body.dark-theme .about-sec,

@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { By } from '@angular/platform-browser';
 import 'src/test-setup';
 
+import { SharedModule } from '../../shared.module';
 import { OpenDialogComponent } from './open-dialog.component';
 
 describe('OpenDialogComponent', () => {
@@ -10,8 +12,7 @@ describe('OpenDialogComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [OpenDialogComponent],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [SharedModule],
     });
     fixture = TestBed.createComponent(OpenDialogComponent);
     component = fixture.componentInstance;
@@ -20,5 +21,10 @@ describe('OpenDialogComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renders both logout actions with Material button directives', () => {
+    const buttons = fixture.debugElement.queryAll(By.directive(MatButton));
+    expect(buttons.map((button) => button.nativeElement.textContent.trim())).toEqual(['Cancel', 'Log out']);
   });
 });
