@@ -15,6 +15,21 @@ interface AdoptionDetailResponse {
   data: AdoptionForm;
 }
 
+export interface AdoptionApplication {
+  _id: string;
+  petId: string;
+  petName: string;
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  reason: string;
+  isAdult?: boolean;
+  hasPets?: boolean;
+  status?: 'pending' | 'approved' | 'rejected';
+  createdAt?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -25,6 +40,10 @@ export class AdminAdoptionService {
 
   getAllAdoptionPet(): Observable<AdoptionListResponse> {
     return this.http.get<AdoptionListResponse>(this.apiUrl);
+  }
+
+  getApplications(): Observable<{ success: boolean; data: AdoptionApplication[] }> {
+    return this.http.get<{ success: boolean; data: AdoptionApplication[] }>(`${this.apiUrl}/applications`);
   }
   getAdoptionById(id: string): Observable<AdoptionDetailResponse> {
     return this.http.get<AdoptionDetailResponse>(`${this.apiUrl}/${id}`);

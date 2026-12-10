@@ -282,7 +282,7 @@
     <section class="training-schedule" id="training-schedule" #schedulePanel tabindex="-1"
       aria-labelledby="training-schedule-title">
       <div class="schedule-header">
-        <h3 id="training-schedule-title">Upcoming sessions</h3>
+        <h3 id="training-schedule-title">Training schedule</h3>
         <button *ngIf="selectedTrainingPlan" type="button" class="schedule-action" (click)="showTrainingSchedule()">
           Show all sessions
         </button>
@@ -296,7 +296,7 @@
           <button type="button" class="schedule-action" (click)="loadSeminars()">Try again</button>
         </div>
         <ng-container *ngSwitchCase="'ready'">
-          <ng-container *ngIf="visibleSeminars as sessions">
+          <ng-container *ngIf="visibleUpcomingSeminars as sessions">
             <ul *ngIf="sessions.length; else noSessions" class="session-list">
               <li *ngFor="let session of sessions">
                 <a class="session-link" [routerLink]="['/training', session._id]">
@@ -312,12 +312,25 @@
               <p class="no-sem" role="status">{{ selectedTrainingPlan ? 'No upcoming sessions for this program.' : 'No upcoming training sessions are scheduled.' }} Check back soon.</p>
             </ng-template>
           </ng-container>
+          <ng-container *ngIf="visiblePastSeminars as sessions">
+            <div class="past-sessions" *ngIf="sessions.length">
+              <h4>Past sessions</h4>
+              <ul class="session-list">
+                <li class="past-session" *ngFor="let session of sessions">
+                  <strong>{{ session.city }}, {{ session.state }}</strong>
+                  <span class="session-details">{{ session.category }} · {{ session.courseDate | date:'MMM d, y' }}</span>
+                </li>
+              </ul>
+            </div>
+          </ng-container>
         </ng-container>
       </ng-container>
     </section>
   </div>
 
-  <div class="tr-wave-bot"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,0 1080,80 1440,40 L1440,80 L0,80 Z" fill="white"/></svg></div>
+  <svg class="tr-wave-bot" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C360,0 1080,80 1440,40 V82 H0 Z" />
+  </svg>
 </section>
 
 

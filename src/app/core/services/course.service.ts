@@ -1,8 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, map } from 'rxjs';
 import { Course } from '../../shared/models/course.model';
 import { environment } from 'src/environments/environment';
+
+interface CourseResponse {
+  success: boolean;
+  data: Course;
+}
 
 @Injectable({ providedIn: 'root' })
 export class CourseService {
@@ -16,8 +21,10 @@ export class CourseService {
     return this.http.get<{ success: boolean; count: number; data: Course[] }>(this.apiUrl);
   }
 
-  getCourseById(id: string): Observable<{ success: boolean; data: Course }> {
-    return this.http.get<{ success: boolean; data: Course }>(`${this.apiUrl}/${id}`);
+  getCourseById(id: string): Observable<CourseResponse> {
+    return this.http.get<Course | CourseResponse>(`${this.apiUrl}/${id}`).pipe(
+      map((response) => 'data' in response ? response : { success: true, data: response })
+    );
   }
 
   setSelectedSlot(slot: string): void {

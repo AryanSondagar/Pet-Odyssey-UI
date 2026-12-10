@@ -8,6 +8,7 @@ import { AdminAdoptionComponent } from '../manage-adoption/admin-adoption.compon
 import { ProductListComponent } from '../manage-marketplace/product-list/product-list.component';
 import { CoursListComponent } from '../manage-courses/cours-list/cours-list.component';
 import { AdoptionListComponent } from '../manage-adoption/adoption-list/adoption-list.component';
+import { AdoptionApplicationsComponent } from '../manage-adoption/adoption-applications/adoption-applications.component';
 import { authGuard } from '@core/guards/auth.guard';
 
 
@@ -28,6 +29,7 @@ const routes: Routes = [
             { path: 'productlist', component: ProductListComponent },
             { path: 'courselist', component: CoursListComponent },
             { path: 'adoptionlist', component: AdoptionListComponent },
+            { path: 'adoption-applications', component: AdoptionApplicationsComponent, title: 'Adoption Applications | Pet Odyssey' },
             { path: '**', redirectTo: 'marketplace' },
         ]
     },

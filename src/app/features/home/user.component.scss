@@ -468,8 +468,11 @@ $wh:   #ffffff;
 
   // ── TRAINING ─────────────────────────────────────
   .training-sec {
+    --training-wave-height: clamp(40px, 5.6vw, 80px);
     background:linear-gradient(135deg, darken($g,14%), $g, darken($g,8%));
-    background-size:400% 400%; padding:0;
+    background-size:400% 400%;
+    padding: 0 0 var(--training-wave-height);
+    overflow: clip;
     animation:trGrad 16s ease infinite;
   }
   @keyframes trGrad { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
@@ -487,7 +490,16 @@ $wh:   #ffffff;
     0%,100% { transform:translate(0,0); }
     50% { transform:translate(30px,-30px); }
   }
-  .tr-wave-top,.tr-wave-bot { line-height:0; svg { display:block; width:100%; height:80px; } }
+  .tr-wave-top { line-height:0; svg { display:block; width:100%; height:80px; } }
+  .tr-wave-bot {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: var(--training-wave-height);
+    fill: $wh;
+    pointer-events: none;
+  }
   .training-sec .container { padding-top:72px; padding-bottom:72px; }
 
   .training-sec {
@@ -692,6 +704,16 @@ $wh:   #ffffff;
 
   .session-details { display: block; color: var(--training-muted); font-size: 13px; }
   .session-price { color: var(--training-accent); font-weight: 700; white-space: nowrap; }
+
+  .past-sessions {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--training-soft);
+
+    h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+  }
+
+  .past-session { padding: 10px 12px; border-radius: 10px; background: var(--training-soft); }
 
   .training-sec :focus-visible {
     outline: 2px solid var(--training-accent);

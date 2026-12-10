@@ -1,0 +1,40 @@
+<section class="applications" aria-labelledby="applications-title">
+  <h1 id="applications-title">Adoption Applications</h1>
+
+  @switch (status) {
+    @case ('loading') {
+      <p class="notice" role="status">Loading applications…</p>
+    }
+    @case ('error') {
+      <div class="notice">
+        <p role="alert">We couldn’t load the adoption applications.</p>
+        <button type="button" (click)="loadApplications()">Try again</button>
+      </div>
+    }
+    @case ('ready') {
+      @for (application of applications; track application._id) {
+        <details>
+          <summary>
+            <span class="applicant"><strong>{{ application.name }}</strong><span>{{ application.petName }}</span></span>
+            <span class="submitted">
+              <span class="application-status">{{ application.status ? (application.status | titlecase) : 'Status not recorded' }}</span>
+              @if (application.createdAt) {
+                <time [attr.datetime]="application.createdAt">{{ application.createdAt | date:'mediumDate' }}</time>
+              }
+            </span>
+          </summary>
+          <dl>
+            <div><dt>Email</dt><dd>{{ application.email }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ application.phone }}</dd></div>
+            <div><dt>Confirmed age 18 or older</dt><dd>{{ application.isAdult == null ? 'Not provided' : application.isAdult ? 'Yes' : 'No' }}</dd></div>
+            <div><dt>Has other pets</dt><dd>{{ application.hasPets == null ? 'Not provided' : application.hasPets ? 'Yes' : 'No' }}</dd></div>
+            <div class="full-width"><dt>Address</dt><dd>{{ application.address }}</dd></div>
+            <div class="full-width"><dt>Reason for adoption</dt><dd>{{ application.reason }}</dd></div>
+          </dl>
+        </details>
+      } @empty {
+        <p class="notice">No adoption applications have been submitted yet.</p>
+      }
+    }
+  }
+</section>

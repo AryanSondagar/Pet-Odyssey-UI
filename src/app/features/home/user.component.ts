@@ -38,7 +38,8 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
   buttonClicked = false;
   adopt: any;
   Product: MarketplaceForm[] = [];
-  seminars: Course[] = [];
+  private upcomingSeminars: Course[] = [];
+  private pastSeminars: Course[] = [];
   selectedTrainingPlan?: TrainingPlan;
   scheduleStatus: 'loading' | 'ready' | 'error' = 'loading';
   readonly trainingPlans: TrainingPlan[] = [
@@ -343,11 +344,13 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
       next: ({ data }) => {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        this.seminars = (data ?? [])
-          .filter((seminar) => seminar._id && new Date(seminar.courseDate) >= today)
+        const scheduledSeminars = (data ?? [])
+          .filter((seminar) => seminar._id && Number.isFinite(new Date(seminar.courseDate).getTime()))
           .sort((first, second) => new Date(first.courseDate).getTime() - new Date(second.courseDate).getTime());
+        this.upcomingSeminars = scheduledSeminars.filter((seminar) => new Date(seminar.courseDate) >= today);
+        this.pastSeminars = scheduledSeminars.filter((seminar) => new Date(seminar.courseDate) < today).reverse();
         for (const plan of this.trainingPlans) {
-          const prices = this.sessionsFor(plan).map((seminar) => seminar.price);
+          const prices = this.sessionsFor(this.upcomingSeminars, plan).map((seminar) => seminar.price);
           plan.startingPrice = prices.length ? Math.min(...prices) : undefined;
         }
         this.scheduleStatus = 'ready';
@@ -356,8 +359,12 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  get visibleSeminars(): Course[] {
-    return this.selectedTrainingPlan ? this.sessionsFor(this.selectedTrainingPlan) : this.seminars;
+  get visibleUpcomingSeminars(): Course[] {
+    return this.sessionsFor(this.upcomingSeminars, this.selectedTrainingPlan);
+  }
+
+  get visiblePastSeminars(): Course[] {
+    return this.sessionsFor(this.pastSeminars, this.selectedTrainingPlan);
   }
 
   showTrainingSchedule(plan?: TrainingPlan): void {
@@ -367,9 +374,10 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     panel?.scrollIntoView({ block: 'start' });
   }
 
-  private sessionsFor(plan: TrainingPlan): Course[] {
+  private sessionsFor(seminars: Course[], plan?: TrainingPlan): Course[] {
+    if (!plan) return seminars;
     const category = plan.category.toLowerCase();
-    return this.seminars.filter((seminar) => seminar.category.trim().toLowerCase() === category);
+    return seminars.filter((seminar) => seminar.category.trim().toLowerCase() === category);
   }
 
   adoptPet(pet: AdoptionForm) {
