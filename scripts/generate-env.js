@@ -23,9 +23,12 @@ if (fs.existsSync(envPath)) {
 
 const apiUrl = env.NG_APP_API_URL || env.API_URL || 'https://pet-odyssey-api-node.vercel.app';
 
+const adsenseSlot = process.env.NG_APP_ADSENSE_SLOT || env.NG_APP_ADSENSE_SLOT || '';
+
 const content = `// This file is generated from .env. Do not edit directly.
 export const GENERATED_ENV = {
-  apiUrl: ${JSON.stringify(apiUrl)}
+  apiUrl: ${JSON.stringify(apiUrl)},
+  adsenseSlot: ${JSON.stringify(adsenseSlot)}
 };
 `;
 

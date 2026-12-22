@@ -1,0 +1,71 @@
+<main class="reading">
+  <nav aria-label="Site information">
+    <a routerLink="/">Pet Odyssey</a>
+    <a routerLink="/blog">Pet Care Blog</a>
+    <a routerLink="/privacy">Privacy Policy</a>
+    <a routerLink="/terms">Terms and Conditions</a>
+    <a routerLink="/cookie-settings">Cookie Settings</a>
+  </nav>
+
+  <h1>{{ page.title }}</h1>
+  @switch (page.kind) {
+    @case ('blog') {
+      <p>{{ page.description }}</p>
+      <ul>
+        @for (guide of guides; track guide.slug) {
+          <li>
+            <a [routerLink]="['/blog', guide.slug]">{{ guide.title }}</a>
+            <p>{{ guide.description }}</p>
+          </li>
+        }
+      </ul>
+    }
+    @case ('guide') {
+      <p>{{ page.description }}</p>
+      @for (section of page.sections; track section[0]) {
+        <section>
+          <h2>{{ section[0] }}</h2>
+          <p>{{ section[1] }}</p>
+        </section>
+      }
+      @if (adsAvailable && !choice) {
+        <p><a routerLink="/cookie-settings">Choose whether to allow advertising</a></p>
+      }
+      <app-display-ad></app-display-ad>
+    }
+    @case ('privacy') {
+      <h2>Information you provide</h2>
+      <p>Pet Odyssey processes account details when you register or sign in, contact and application details when you apply to adopt a pet, and order details when you check out. We use this information to operate your account, handle applications, and process orders and payments.</p>
+      <h2>Service providers</h2>
+      <p>Netlify hosts this site. Vercel hosts the application API. Stripe processes online payments under its own privacy policy. Our hosting providers may process IP addresses and request information to deliver and secure the service.</p>
+      <h2>Cookies and browser storage</h2>
+      <p>Pet Odyssey uses a session cookie for authentication and browser storage for account state, theme settings, and your advertising choice. External services that provide fonts, scripts, maps, or chat may receive connection information such as your IP address when your browser loads them.</p>
+      <h2>Optional advertising</h2>
+      <p>When advertising is enabled and you allow it, Google and its advertising partners may use cookies, web beacons, IP addresses, and other identifiers to deliver and measure ads. Third-party vendors, including Google, may use cookies to serve ads based on earlier visits to this or other websites.</p>
+      <p>Manage your choice in <a routerLink="/cookie-settings">Cookie Settings</a>. You can also manage personalized ads in <a href="https://myadcenter.google.com/">Google My Ad Center</a> and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.</p>
+      <h2>Managing your information</h2>
+      <p>You can sign out to end your session and clear this site’s browser storage in your browser settings. Clearing browser storage does not delete records held by the service.</p>
+    }
+    @case ('terms') {
+      <h2>Accounts and use of the site</h2>
+      <p>Keep your sign-in details secure and provide accurate information when you create an account, submit an adoption application, or place an order. Use the service lawfully and respect the privacy of other users.</p>
+      <h2>Adoption, training, and orders</h2>
+      <p>An adoption application is a request for consideration. Availability and placement depend on the provider’s review. Check the listing and checkout details for the applicable price and any terms before placing an order or booking.</p>
+      <h2>Pet care information</h2>
+      <p>The blog provides general information. Ask a qualified veterinarian about your pet’s individual health or care needs.</p>
+      <h2>Third-party services</h2>
+      <p>Third-party services and linked websites have their own terms and privacy practices. Review those terms before sharing information or completing a transaction with them.</p>
+    }
+    @case ('cookies') {
+      <p>Essential storage supports sign-in and saves your preferences. Advertising is optional, and your choice applies to this browser.</p>
+      @if (adsAvailable) {
+        <p aria-live="polite">Advertising {{ choice === 'allow' ? 'allowed' : 'blocked' }}.</p>
+        <button type="button" class="btn btn-outline-secondary me-2" (click)="saveChoice('decline')">Decline advertising</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="saveChoice('allow')">Allow advertising</button>
+      } @else {
+        <p>Advertising is currently off on this site.</p>
+      }
+      <p class="mt-3"><a routerLink="/privacy">Read the Privacy Policy</a></p>
+    }
+  }
+</main>
