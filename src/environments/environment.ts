@@ -6,7 +6,8 @@ import { GENERATED_ENV } from './environment.generated';
 
 export const environment = {
   production: false,
-  apiUrl: GENERATED_ENV.apiUrl
+  apiUrl: GENERATED_ENV.apiUrl,
+  adsenseSlot: GENERATED_ENV.adsenseSlot
 };
 
 /*

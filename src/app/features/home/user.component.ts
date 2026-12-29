@@ -176,14 +176,12 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     gsap.registerPlugin(ScrollTrigger);
     this.initNavScroll();
     this.animateHero();
-    this.animateStats();
     this.animateSections();
     this.animateAbout();
     this.animateProducts();
     this.animateServices();
     this.animatePets();
     this.animateGallery();
-    this.animateTestimonials();
     this.animateCTA();
   }
 
@@ -198,30 +196,6 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     gsap.to('#hero-parallax', {
       yPercent: 18, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
-  }
-
-  // ── Stats — Glassmorphic Cards + Counters ───────────────────────────────
-  private animateStats(): void {
-    gsap.to('.gsap-stat', {
-      opacity: 1, y: 0, stagger: 0.15, duration: 0.8,
-      ease: 'back.out(1.4)',
-      scrollTrigger: { trigger: '#stats-bar', start: 'top 85%' }
-    });
-
-    document.querySelectorAll('.stat-num').forEach((el: any) => {
-      const end = parseInt(el.getAttribute('data-count') || '0', 10);
-      ScrollTrigger.create({
-        trigger: el, start: 'top 85%', once: true,
-        onEnter: () => {
-          gsap.to({ val: 0 }, {
-            val: end, duration: 2.8, ease: 'power2.out',
-            onUpdate: function () {
-              el.textContent = Math.round(this.targets()[0].val).toLocaleString();
-            }
-          });
-        }
-      });
     });
   }
 
@@ -298,15 +272,6 @@ export class UserComponent implements OnInit, AfterViewInit, OnDestroy {
     gsap.to(items, {
       opacity: 1, scale: 1, stagger: 0.1, duration: 0.7, ease: 'power2.out',
       scrollTrigger: { trigger: '.gallery-mosaic', start: 'top 80%' }
-    });
-  }
-
-  // ── Testimonials ────────────────────────────────────────────────────────
-  private animateTestimonials(): void {
-    gsap.to(['#testi-0', '#testi-1', '#testi-2'], {
-      opacity: 1, y: 0, stagger: 0.18, duration: 0.9,
-      ease: 'back.out(1.3)',
-      scrollTrigger: { trigger: '.testimonials-grid', start: 'top 80%' }
     });
   }
 

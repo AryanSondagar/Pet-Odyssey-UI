@@ -148,16 +148,6 @@
   }
 
   // ── FOOTER WAVE ─────────────────────────────────
-  .footer-wave {
-    line-height: 0;
-    margin-top: -1px;
-    svg {
-      display: block;
-      width: 100%;
-      height: 80px;
-    }
-  }
-
   // ── FOOTER ──────────────────────────────────────
   .site-footer {
     background: linear-gradient(180deg, $ink, darken($ink, 3%));
@@ -168,7 +158,7 @@
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: 48px;
     padding-bottom: 60px;
     @media(max-width: 992px) {
@@ -236,35 +226,39 @@
     justify-content: center;
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.08);
-    color: rgba(255,255,255,.6);
+    color: rgba(255,255,255,.85);
     text-decoration: none;
     transition: all .35s cubic-bezier(.175,.885,.32,1.275);
-    font-size: 15px;
+    font-size: 17px;
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
     &:hover {
       transform: translateY(-4px);
     }
     &.social-fb:hover {
       background: rgba(59,89,152,.2);
       border-color: rgba(59,89,152,.4);
-      color: #3b5998;
+      color: #9cb8ff;
       box-shadow: 0 6px 20px rgba(59,89,152,.25);
     }
     &.social-tw:hover {
       background: rgba(29,161,242,.2);
       border-color: rgba(29,161,242,.4);
-      color: #1da1f2;
+      color: #8ed6ff;
       box-shadow: 0 6px 20px rgba(29,161,242,.25);
     }
     &.social-li:hover {
       background: rgba(0,119,181,.2);
       border-color: rgba(0,119,181,.4);
-      color: #0077b5;
+      color: #79caff;
       box-shadow: 0 6px 20px rgba(0,119,181,.25);
     }
     &.social-ig:hover {
       background: rgba(225,48,108,.2);
       border-color: rgba(225,48,108,.4);
-      color: #e1306c;
+      color: #ff94b8;
       box-shadow: 0 6px 20px rgba(225,48,108,.25);
     }
   }
