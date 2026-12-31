@@ -208,3 +208,7 @@
         .slider-row .custom-slider {min-width:0}
     }
 }
+@media(max-width:1023px) {
+  .timeslot-card .meridian-btn,.slot-chip .remove-slot {min-width:44px;min-height:44px}
+  .timeslot-card .add-slot-btn {min-height:44px}
+}

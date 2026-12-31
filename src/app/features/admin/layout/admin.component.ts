@@ -8,6 +8,7 @@ import { OpenDialogComponent } from '@shared/components/open-dialog/open-dialog.
   styleUrls: ['./admin.component.scss']
 })
 export class AdminComponent {
+  menuOpen = false;
   themes = ['Aurora', 'Ocean', 'Ember', 'Forest', 'Orchid'];
   theme = localStorage.getItem('po-admin-theme') || 'Aurora';
   links = [

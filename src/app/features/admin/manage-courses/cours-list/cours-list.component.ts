@@ -1,3 +1,4 @@
+import { sortList } from '../../list-sort';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
@@ -13,6 +14,7 @@ import { AlertService } from '@core/services/alert.service';
   styleUrl: './cours-list.component.scss'
 })
 export class CoursListComponent implements OnInit {
+  readonly sortList = sortList;
 
   displayedColumns: string[] = ['city', 'state', 'category', 'price', 'courseDate', 'actions'];
   dataSource!: MatTableDataSource<Course>;

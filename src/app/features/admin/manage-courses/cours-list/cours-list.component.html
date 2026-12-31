@@ -31,12 +31,27 @@
       </div>
 
       <!-- Table -->
+      <div class="mobile-sort">
+        <select aria-label="Sort by" [value]="sorter.direction ? sorter.active : ''"
+          (change)="sortList(sorter, $any($event.target).value, 'asc')">
+          <option value="">Default order</option>
+          <option value="city">City</option>
+          <option value="state">State</option>
+          <option value="category">Category</option>
+          <option value="price">Price</option>
+          <option value="courseDate">Date</option>
+        </select>
+        <button type="button" [disabled]="!sorter.direction" aria-label="Reverse sort direction"
+          (click)="sortList(sorter, sorter.active, sorter.direction === 'asc' ? 'desc' : 'asc')">
+          <mat-icon>{{sorter.direction === 'desc' ? 'arrow_downward' : 'arrow_upward'}}</mat-icon>
+        </button>
+      </div>
       <div class="table-wrapper">
-        <table mat-table [dataSource]="dataSource" matSort>
+        <table #sorter="matSort" mat-table [dataSource]="dataSource" matSort>
 
           <ng-container matColumnDef="city">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>City</th>
-            <td mat-cell *matCellDef="let row">
+            <td mat-cell data-label="City" *matCellDef="let row">
               <div class="location-cell">
                 <mat-icon>location_on</mat-icon>
                 <span>{{ row.city }}</span>
@@ -46,38 +61,38 @@
 
           <ng-container matColumnDef="state">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>State</th>
-            <td mat-cell *matCellDef="let row">{{ row.state }}</td>
+            <td mat-cell data-label="State" *matCellDef="let row">{{ row.state }}</td>
           </ng-container>
 
           <ng-container matColumnDef="category">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
-            <td mat-cell *matCellDef="let row">
+            <td mat-cell data-label="Category" *matCellDef="let row">
               <span class="category-chip">{{ row.category }}</span>
             </td>
           </ng-container>
 
           <ng-container matColumnDef="price">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Price</th>
-            <td mat-cell *matCellDef="let row">
+            <td mat-cell data-label="Price" *matCellDef="let row">
               <span class="price-text">₹{{ row.price | number }}</span>
             </td>
           </ng-container>
 
           <ng-container matColumnDef="courseDate">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
-            <td mat-cell *matCellDef="let row">
+            <td mat-cell data-label="Date" *matCellDef="let row">
               <span class="date-text">{{ row.courseDate | date:'mediumDate' }}</span>
             </td>
           </ng-container>
 
           <ng-container matColumnDef="actions">
             <th mat-header-cell *matHeaderCellDef>Actions</th>
-            <td mat-cell *matCellDef="let row">
+            <td mat-cell data-label="Actions" *matCellDef="let row">
               <div class="action-btns">
-                <button mat-icon-button class="edit-btn" matTooltip="Edit" (click)="openEditDialog(row)">
+                <button mat-icon-button class="edit-btn" aria-label="Edit" matTooltip="Edit" (click)="openEditDialog(row)">
                   <mat-icon>edit</mat-icon>
                 </button>
-                <button mat-icon-button class="delete-btn" matTooltip="Delete" (click)="onDelete(row)">
+                <button mat-icon-button class="delete-btn" aria-label="Delete" matTooltip="Delete" (click)="onDelete(row)">
                   <mat-icon>delete</mat-icon>
                 </button>
               </div>
@@ -111,7 +126,7 @@
         <h2>Update Course</h2>
         <p>Edit the details and save changes</p>
       </div>
-      <button mat-icon-button class="dialog-close" (click)="closeDialog()">
+      <button mat-icon-button class="dialog-close" aria-label="Close editor" (click)="closeDialog()">
         <mat-icon>close</mat-icon>
       </button>
     </div>

@@ -1,3 +1,4 @@
+@use '../../responsive-list';
 :host {
   $brand:       var(--admin-accent);
 $brand-dark:  #eff4ff;
@@ -100,10 +101,8 @@ $border:      var(--admin-line);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  scrollbar-width: thin;
-  scrollbar-color: $brand-mid transparent;
+  @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; }
   &::-webkit-scrollbar { width: 5px; }
-  &::-webkit-scrollbar-thumb { background: $brand-mid; border-radius: 4px; }
 }
 
 // ── Toolbar ───────────────────────────────────────────────
@@ -282,8 +281,7 @@ mat-paginator {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  scrollbar-width: thin;
-  scrollbar-color: $brand-mid transparent;
+  @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; }
 }
 
 .dialog-header {

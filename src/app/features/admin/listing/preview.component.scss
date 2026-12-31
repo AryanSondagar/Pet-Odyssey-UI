@@ -30,3 +30,7 @@ progress::-moz-progress-bar {background:#74f6d5}
   section:first-child h2,section:not(.expanded) .content {display:none}
 }
 @media(max-width:1180px){h2 {font-size:16px}}
+@media(max-width:1023px) {
+  .toggle {min-height:44px}
+  .dots button {width:40px;height:40px}
+}

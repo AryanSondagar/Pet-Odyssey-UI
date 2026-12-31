@@ -1,3 +1,4 @@
+import { sortList } from '../../list-sort';
 import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
@@ -14,6 +15,7 @@ import { environment } from 'src/environments/environment';
   styleUrl: './product-list.component.scss'
 })
 export class ProductListComponent implements OnInit, AfterViewInit {
+  readonly sortList = sortList;
 
   readonly BASE_URL = environment.apiUrl;
 

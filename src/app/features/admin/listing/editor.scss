@@ -54,3 +54,13 @@ mat-error,.warn-msg {color:#ffb6c1}
 @media(max-height:760px){
   app-listing-preview {position:static}
 }
+@media(max-width:1023px) {
+  .field-full input,.field-full textarea {font-size:16px}
+  .field-full {margin-bottom:10px}
+  .section-label {margin-top:10px}
+  .form-actions .submit-btn {min-height:52px}
+}
+@media(max-width:375px) {
+  :host {--pad:12px}
+  .field-full mat-icon[matPrefix] {display:none}
+}

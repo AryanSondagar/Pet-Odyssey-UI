@@ -1,10 +1,14 @@
 <div class="shell" [attr.data-theme]="theme">
-  <aside>
+  <aside [class.open]="menuOpen" (keydown.escape)="menuOpen = false; menuButton.focus()">
+    <button #menuButton type="button" class="menu" aria-label="Toggle admin navigation"
+      aria-controls="admin-nav" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">
+      <mat-icon>{{menuOpen ? 'close' : 'menu'}}</mat-icon>
+    </button>
     <strong><mat-icon>pets</mat-icon> Pet Odyssey</strong>
-    <nav aria-label="Admin">
+    <nav id="admin-nav" aria-label="Admin">
       <ng-container *ngFor="let link of links; index as i">
         <small *ngIf="i === 0 || i === 5">{{ i ? 'Create' : 'Workspace' }}</small>
-        <a [routerLink]="link[0]" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <a (click)="menuOpen = false" [routerLink]="link[0]" routerLinkActive="active" ariaCurrentWhenActive="page">
           <mat-icon>{{link[1]}}</mat-icon>{{link[2]}}
         </a>
       </ng-container>

@@ -54,15 +54,39 @@ main:not(:has(app-dashboard)) {
   --mdc-outlined-text-field-input-text-placeholder-color: var(--admin-muted);
   --mdc-outlined-text-field-input-text-color: #fff;
 }
-@media(max-width:850px){
-  .shell {display:block;padding:10px}
-  aside {position:static;height:auto;display:grid;grid-template-columns:1fr auto;margin-bottom:18px;padding:8px}
-  nav {grid-column:1/-1;grid-row:2;display:flex;overflow:auto}
-  a {white-space:nowrap}
-  small {display:none}
-  footer {padding:0;gap:2px}
-  strong {font-size:15px;gap:4px}
-  button,select {padding:5px}
+.menu {display:none}
+main {min-width:0}
+@media(max-width:1199px){
+  .shell {grid-template-columns:190px minmax(0,1fr);padding:14px;gap:14px}
+  aside {padding:9px;top:14px;height:calc(100dvh - 28px)}
+  strong {font-size:16px;gap:6px}
+  a {font-size:14px}
+  small {margin-top:14px}
 }
-
+@media(max-width:1023px){
+  .shell {display:block;padding:clamp(10px,2vw,18px);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  aside {position:static;height:auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin-bottom:14px;padding:6px;border-radius:16px}
+  .menu {display:flex}
+  nav {grid-column:1/-1;grid-row:2;display:none;padding:6px;gap:4px}
+  .open nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  small {display:none}
+  footer {margin:0;padding:0;gap:2px}
+  strong {font-size:16px;gap:5px;padding:0}
+  button,select {min-height:44px;padding:6px;font-size:16px}
+  button {width:44px;justify-content:center}
+  a {min-height:44px;gap:6px;padding:7px;font-size:14px}
+  a mat-icon {flex-shrink:0;font-size:20px;width:20px;height:20px}
+  select {max-width:100px;min-width:0}
+}
+@media(max-width:420px){
+  strong {font-size:14px}
+  strong mat-icon {display:none}
+  select {max-width:88px}
+  nav {padding:4px 0}
+  a {font-size:13px;padding:5px;gap:4px}
+}
+@media(max-width:350px){
+  .open nav {grid-template-columns:1fr}
+  strong {font-size:13px}
+}
 main:has(app-admin-marketplace, app-admin-adoption, app-admin-course) { overflow: visible; }
