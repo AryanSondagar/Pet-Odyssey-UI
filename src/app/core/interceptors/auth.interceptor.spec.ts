@@ -30,6 +30,27 @@ describe('AuthInterceptor CSRF recovery', () => {
 
   afterEach(() => controller.verify());
 
+  it('uses first-party cookies for production login, refresh and logout', () => {
+    const production = environment.production;
+    try {
+      environment.production = true;
+      for (const action of ['login', 'refresh', 'logout']) {
+        http.post(`${authUrl}/${action}`, {}).subscribe();
+        if (action === 'login') {
+          const csrf = controller.expectOne('/api/auth/csrf');
+          expect(csrf.request.withCredentials).toBeTrue();
+          csrf.flush({ csrfToken: 'current' });
+        }
+        const post = controller.expectOne(`/api/auth/${action}`);
+        expect(post.request.withCredentials).toBeTrue();
+        expect(post.request.headers.get('X-CSRF-Token')).toBe('current');
+        post.flush({});
+      }
+    } finally {
+      environment.production = production;
+    }
+  });
+
   it('fetches a fresh token and retries the rejected login', () => {
     const onSuccess = jasmine.createSpy('onSuccess');
     const body = { email: 'pet@example.com', password: 'test-password' };
