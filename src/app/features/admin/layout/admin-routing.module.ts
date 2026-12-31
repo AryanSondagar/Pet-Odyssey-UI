@@ -21,7 +21,7 @@ const routes: Routes = [
         // canActivate: [authGuard],
         // data: { role: 'Admin' },
         children: [
-            { path: '', redirectTo: 'marketplace', pathMatch: 'full' },
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
             { path: 'dashboard', component: DashboardComponent },
             { path: 'marketplace', component: AdminMarketplaceComponent },
             { path: 'course', component: AdminCourseComponent },
@@ -30,7 +30,7 @@ const routes: Routes = [
             { path: 'courselist', component: CoursListComponent },
             { path: 'adoptionlist', component: AdoptionListComponent },
             { path: 'adoption-applications', component: AdoptionApplicationsComponent, title: 'Adoption Applications | Pet Odyssey' },
-            { path: '**', redirectTo: 'marketplace' },
+            { path: '**', redirectTo: 'dashboard' },
         ]
     },
 

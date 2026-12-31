@@ -1,172 +1,37 @@
-$brand:       #006b72;
-$brand-dark:  #004d52;
-$brand-light: #e0f4f5;
-$white:       #ffffff;
-
-// ── Toolbar ───────────────────────────────────────────────
-mat-toolbar {
-  background: $brand !important;
-  color: $white !important;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-
-  span { font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
-
-  .spacer { flex: 1 1 auto; }
-
-  .log-out {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s;
-    &:hover { background: rgba(255,255,255,0.28); }
-    img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
-  }
+.shell {
+  --a:#5648ce; --b:#186978; --c:#842f64;
+  &[data-theme=Ocean] {--a:#17458a;--b:#11888d;--c:#285aca}
+  &[data-theme=Ember] {--a:#9a354b;--b:#ae602f;--c:#842530}
+  &[data-theme=Forest] {--a:#126859;--b:#667e32;--c:#176c76}
+  &[data-theme=Orchid] {--a:#84399a;--b:#983c70;--c:#403fa5}
+  background: radial-gradient(ellipse 52% 70% at 17% 0%,var(--a),transparent),
+    radial-gradient(ellipse 52% 74% at 96% 16%,var(--b),transparent),
+    radial-gradient(ellipse 50% 58% at 47% 108%,var(--c),transparent),#080a19;
+  color:#fafaff; display:grid; grid-template-columns:218px minmax(0,1fr);
+  gap:24px; padding:20px; min-height:100dvh; box-sizing:border-box;
 }
-
-// ── Sidenav container ─────────────────────────────────────
-mat-sidenav-container {
-  height: calc(100vh - 64px);
+aside {
+  position:sticky;top:20px;height:calc(100dvh - 40px);overflow:auto;
+  display:flex;flex-direction:column;padding:14px;box-sizing:border-box;
+  background:#ffffff0e;backdrop-filter:blur(20px);border:1px solid #ffffff2b;border-radius:22px;
 }
-
-// ── Sidenav panel ─────────────────────────────────────────
-mat-sidenav {
-  width: 220px !important;
-  background: $brand !important;
-  border-right: none !important;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
-}
-
-// ── Profile ───────────────────────────────────────────────
-.profile-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 16px 16px;
-
-  .avatar-wrapper {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    border: 3px solid rgba(255,255,255,0.35);
-    padding: 2px;
-    margin-bottom: 10px;
-    background: rgba(255,255,255,0.1);
-
-    img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  .profile-name {
-    color: $white;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 3px;
-  }
-
-  .profile-role {
-    color: rgba(255,255,255,0.6);
-    font-size: 12px;
-    margin: 0;
-  }
-}
-
-// ── Divider ───────────────────────────────────────────────
-.nav-divider {
-  height: 1px;
-  background: rgba(255,255,255,0.12);
-  margin: 6px 16px;
-}
-
-// ── Group label ───────────────────────────────────────────
-.nav-group-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  padding: 10px 20px 4px;
-}
-
-// ── Nav buttons ───────────────────────────────────────────
-.menu-btn {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  width: calc(100% - 16px) !important;
-  margin: 2px 8px !important;
-  padding: 0 12px !important;
-  height: 44px !important;
-  border-radius: 10px !important;
-  color: rgba(255,255,255,0.75) !important;
-  font-size: 14px !important;
-  font-weight: 400 !important;
-  text-align: left !important;
-  transition: background 0.15s, color 0.15s !important;
-
-  mat-icon {
-    font-size: 19px !important;
-    width: 19px !important;
-    height: 19px !important;
-    color: rgba(255,255,255,0.65) !important;
-    flex-shrink: 0;
-  }
-
-  span {
-    font-size: 14px;
-    line-height: 1;
-  }
-
-  &:hover {
-    background: rgba(255,255,255,0.1) !important;
-    color: $white !important;
-    mat-icon { color: $white !important; }
-  }
-
-  &.active-link {
-    background: $white !important;
-    color: $brand !important;
-    font-weight: 500 !important;
-    mat-icon { color: $brand !important; }
-  }
-}
-
-// ── Footer ────────────────────────────────────────────────
-.sidenav-footer {
-  margin-top: auto;
-  padding: 16px 20px;
-  font-size: 11px;
-  color: rgba(255,255,255,0.3);
-  text-align: center;
-  letter-spacing: 0.03em;
-}
-
-// ── Main content — untouched ──────────────────────────────
-mat-sidenav-content {
-  .content {
-    height: 100%;
-    .bg {
-      height: 100%;
-      background: $brand-light;
-    }
-  }
+strong,a,footer,button {display:flex;align-items:center;gap:10px}
+strong {font-size:19px;padding:12px 6px}
+small {display:block;text-transform:uppercase;letter-spacing:1.6px;margin:26px 10px 10px;color:#dad9ef}
+a,button,select {color:inherit;text-decoration:none;padding:10px;border-radius:12px;border:1px solid transparent;background:none;cursor:pointer;font:inherit}
+a:hover,button:hover,select {background:#ffffff12}
+.active {background:#ffffff24;border-color:#ffffff30}
+footer {margin-top:auto;padding-top:20px}
+select {flex:1}
+option {color:#111}
+main:not(:has(app-dashboard)) {background:#f6f7fb;color:#202234;border-radius:20px;overflow:auto}
+@media(max-width:850px){
+  .shell {display:block;padding:10px}
+  aside {position:static;height:auto;display:grid;grid-template-columns:1fr auto;margin-bottom:18px;padding:8px}
+  nav {grid-column:1/-1;grid-row:2;display:flex;overflow:auto}
+  a {white-space:nowrap}
+  small {display:none}
+  footer {padding:0;gap:2px}
+  strong {font-size:15px;gap:4px}
+  button,select {padding:5px}
 }
