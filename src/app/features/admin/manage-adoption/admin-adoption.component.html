@@ -1,4 +1,4 @@
-<div class="page-wrapper">
+<div class="page-wrapper pet">
   <div class="loading-overlay" *ngIf="isSubmitting" aria-live="polite" aria-busy="true">
     <div class="loading-card">
       <span class="loading-spinner"></span>
@@ -6,141 +6,105 @@
     </div>
   </div>
 
-  <div class="form-container">
+  <header>
+    <p>Pet Odyssey &nbsp;/&nbsp; Adoption</p>
+    <h1>Add pet</h1>
+  </header>
 
-    <!-- Header -->
-    <div class="form-header">
-      <div class="header-icon">
-        <mat-icon>pets</mat-icon>
-      </div>
-      <div class="header-text">
-        <h1>Pet Detail</h1>
-        <p>Fill in the details to list a pet for adoption</p>
-      </div>
+  <form [formGroup]="adoptionForm" (ngSubmit)="submitForm()" enctype="multipart/form-data">
+
+    <!-- Section: Basic Info -->
+    <div class="section-label">
+      <mat-icon>info</mat-icon>
+      <span>Basic Information</span>
     </div>
 
-    <!-- Form Body -->
-    <form [formGroup]="adoptionForm" (ngSubmit)="submitForm()" enctype="multipart/form-data">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Pet Name</mat-label>
+        <mat-icon matPrefix>badge</mat-icon>
+        <input matInput placeholder="e.g. Buddy" formControlName="petName" required />
+        <mat-error *ngIf="adoptionForm.get('petName')?.hasError('required')">Pet name is required</mat-error>
+      </mat-form-field>
 
-      <!-- Section: Basic Info -->
-      <div class="section-label">
-        <mat-icon>info</mat-icon>
-        <span>Basic Information</span>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Pet Breed</mat-label>
+        <mat-icon matPrefix>category</mat-icon>
+        <input matInput placeholder="e.g. Bulldog, Birman" formControlName="petBreed" required />
+        <mat-error *ngIf="adoptionForm.get('petBreed')?.hasError('required')">Breed is required</mat-error>
+      </mat-form-field>
+    </div>
 
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Pet Name</mat-label>
-          <mat-icon matPrefix>badge</mat-icon>
-          <input matInput placeholder="e.g. Buddy" formControlName="petName" required />
-          <mat-error *ngIf="adoptionForm.get('petName')?.hasError('required')">Pet name is required</mat-error>
-        </mat-form-field>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Pet Category</mat-label>
+        <mat-icon matPrefix>pets</mat-icon>
+        <mat-select formControlName="petCategory" required>
+          <mat-option value="Dog">
+            <span class="option-item">🐶 Dog</span>
+          </mat-option>
+          <mat-option value="Cat">
+            <span class="option-item">🐱 Cat</span>
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="adoptionForm.get('petCategory')?.hasError('required')">Category is required</mat-error>
+      </mat-form-field>
 
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Pet Breed</mat-label>
-          <mat-icon matPrefix>category</mat-icon>
-          <input matInput placeholder="e.g. Bulldog, Birman" formControlName="petBreed" required />
-          <mat-error *ngIf="adoptionForm.get('petBreed')?.hasError('required')">Breed is required</mat-error>
-        </mat-form-field>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Pet Age</mat-label>
+        <mat-icon matPrefix>cake</mat-icon>
+        <input matInput type="number" placeholder="0" min="0" max="999"
+          formControlName="petAge" required />
+        <mat-hint>In months</mat-hint>
+        <mat-error *ngIf="adoptionForm.get('petAge')?.hasError('required')">Age is required</mat-error>
+        <mat-error *ngIf="adoptionForm.get('petAge')?.hasError('min')">Age must be 0 or more</mat-error>
+      </mat-form-field>
+    </div>
 
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Pet Category</mat-label>
-          <mat-icon matPrefix>pets</mat-icon>
-          <mat-select formControlName="petCategory" required>
-            <mat-option value="Dog">
-              <span class="option-item">🐶 Dog</span>
-            </mat-option>
-            <mat-option value="Cat">
-              <span class="option-item">🐱 Cat</span>
-            </mat-option>
-          </mat-select>
-          <mat-error *ngIf="adoptionForm.get('petCategory')?.hasError('required')">Category is required</mat-error>
-        </mat-form-field>
+    <!-- Section: Pricing & Contact -->
+    <div class="section-label">
+      <mat-icon>sell</mat-icon>
+      <span>Pricing & Contact</span>
+    </div>
 
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Pet Age</mat-label>
-          <mat-icon matPrefix>cake</mat-icon>
-          <input matInput type="number" placeholder="0" min="0" max="999"
-            formControlName="petAge" required />
-          <mat-hint>In months</mat-hint>
-          <mat-error *ngIf="adoptionForm.get('petAge')?.hasError('required')">Age is required</mat-error>
-          <mat-error *ngIf="adoptionForm.get('petAge')?.hasError('min')">Age must be 0 or more</mat-error>
-        </mat-form-field>
-      </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Selling Price (INR)</mat-label>
+        <mat-icon matPrefix>currency_rupee</mat-icon>
+        <input matInput type="number" placeholder="e.g. 15000" min="0" max="999999"
+          formControlName="petsellingprice" required />
+        <mat-error *ngIf="adoptionForm.get('petsellingprice')?.hasError('required')">Price is required</mat-error>
+        <mat-error *ngIf="adoptionForm.get('petsellingprice')?.hasError('min')">Price must be positive</mat-error>
+      </mat-form-field>
 
-      <!-- Section: Pricing & Contact -->
-      <div class="section-label">
-        <mat-icon>sell</mat-icon>
-        <span>Pricing & Contact</span>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Owner Mobile Number</mat-label>
+        <mat-icon matPrefix>phone</mat-icon>
+        <input type="tel" matInput placeholder="10-digit number" maxlength="10"
+          formControlName="owner_MobileNumber" required />
+        <mat-error *ngIf="adoptionForm.get('owner_MobileNumber')?.hasError('required')">Mobile number is required</mat-error>
+        <mat-error *ngIf="adoptionForm.get('owner_MobileNumber')?.hasError('pattern')">Enter a valid 10-digit number</mat-error>
+      </mat-form-field>
+    </div>
 
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Selling Price (INR)</mat-label>
-          <mat-icon matPrefix>currency_rupee</mat-icon>
-          <input matInput type="number" placeholder="e.g. 15000" min="0" max="999999"
-            formControlName="petsellingprice" required />
-          <mat-error *ngIf="adoptionForm.get('petsellingprice')?.hasError('required')">Price is required</mat-error>
-          <mat-error *ngIf="adoptionForm.get('petsellingprice')?.hasError('min')">Price must be positive</mat-error>
-        </mat-form-field>
+    <!-- Section: Upload Images -->
+    <div class="section-label">
+      <mat-icon>photo_library</mat-icon>
+      <span>Pet Images</span>
+    </div>
 
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Owner Mobile Number</mat-label>
-          <mat-icon matPrefix>phone</mat-icon>
-          <input type="tel" matInput placeholder="10-digit number" maxlength="10"
-            formControlName="owner_MobileNumber" required />
-          <mat-error *ngIf="adoptionForm.get('owner_MobileNumber')?.hasError('required')">Mobile number is required</mat-error>
-          <mat-error *ngIf="adoptionForm.get('owner_MobileNumber')?.hasError('pattern')">Enter a valid 10-digit number</mat-error>
-        </mat-form-field>
-      </div>
+    <app-listing-gallery [images]="images"></app-listing-gallery>
 
-      <!-- Section: Upload Images -->
-      <div class="section-label">
-        <mat-icon>photo_library</mat-icon>
-        <span>Pet Images</span>
-      </div>
+    <!-- Submit Button -->
+    <div class="form-actions">
+      <button mat-raised-button type="submit"
+        class="submit-btn"
+        [disabled]="adoptionForm.invalid || !images.ready || isSubmitting">
+        <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
+        <span>{{ isSubmitting ? 'Submitting...' : 'Add Pet' }}</span>
+      </button>
+    </div>
 
-      <div class="upload-zone" (click)="fileInput.click()" [class.has-files]="selectedFiles.length > 0">
-        <input type="file" (change)="onFileSelected($event)" multiple #fileInput hidden />
-        <div class="upload-content" *ngIf="selectedFiles.length === 0">
-          <mat-icon class="upload-icon">cloud_upload</mat-icon>
-          <p class="upload-title">Click to upload pet images</p>
-          <p class="upload-sub">JPG, PNG, WEBP · Max 5 images</p>
-          <p class="upload-sub">Cloudinary tip: keep each image under 1024 KB for faster uploads.</p>
-        </div>
-        <div class="upload-content" *ngIf="selectedFiles.length > 0">
-          <mat-icon class="upload-icon uploaded">check_circle</mat-icon>
-          <p class="upload-title">{{ selectedFiles.length }} image(s) selected</p>
-          <p class="upload-sub">Click to change selection</p>
-          <p class="upload-sub">Cloudinary tip: keep each image under 1024 KB for faster uploads.</p>
-        </div>
-      </div>
-
-      <div class="warn-msg" *ngIf="selectedFiles.length >= 5">
-        <mat-icon>warning</mat-icon>
-        Maximum 5 images allowed.
-      </div>
-
-      <!-- Image Previews -->
-      <div class="preview-strip" *ngIf="selectedFiles.length > 0">
-        <div class="preview-item" *ngFor="let file of selectedFiles">
-          <img [src]="file.preview" alt="preview" />
-          <span class="preview-name">{{ file.file.name | slice:0:10 }}...</span>
-        </div>
-      </div>
-
-      <!-- Submit Button -->
-      <div class="form-actions">
-        <button mat-raised-button type="submit"
-          class="submit-btn"
-          [disabled]="adoptionForm.invalid || isSubmitting">
-          <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
-          <span>{{ isSubmitting ? 'Submitting...' : 'Confirm & Submit' }}</span>
-        </button>
-      </div>
-
-    </form>
-  </div>
+  </form>
+  <app-listing-preview kind="pet" [form]="adoptionForm" [images]="images"></app-listing-preview>
 </div>

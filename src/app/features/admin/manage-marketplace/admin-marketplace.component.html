@@ -1,4 +1,4 @@
-<div class="page-wrapper">
+<div class="page-wrapper product">
   <div class="loading-overlay" *ngIf="isSubmitting" aria-live="polite" aria-busy="true">
     <div class="loading-card">
       <span class="loading-spinner"></span>
@@ -6,136 +6,100 @@
     </div>
   </div>
 
-  <div class="form-container">
+  <header>
+    <p>Pet Odyssey &nbsp;/&nbsp; Marketplace</p>
+    <h1>Add product</h1>
+  </header>
 
-    <!-- Header -->
-    <div class="form-header">
-      <div class="header-icon">
-        <mat-icon>storefront</mat-icon>
-      </div>
-      <div class="header-text">
-        <h1>Add Product Detail</h1>
-        <p>Fill in the details to list a new product on the marketplace</p>
-      </div>
+  <form [formGroup]="marketplaceForm" (ngSubmit)="onSubmit()">
+
+    <!-- Section: Product Info -->
+    <div class="section-label">
+      <mat-icon>inventory_2</mat-icon>
+      <span>Product Information</span>
     </div>
 
-    <!-- Scrollable Form Body -->
-    <form [formGroup]="marketplaceForm" (ngSubmit)="onSubmit()">
-
-      <!-- Section: Product Info -->
-      <div class="section-label">
-        <mat-icon>inventory_2</mat-icon>
-        <span>Product Information</span>
-      </div>
-
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Product Name</mat-label>
-          <mat-icon matPrefix>label</mat-icon>
-          <input matInput placeholder="e.g. Premium Dog Food" formControlName="productName" required />
-          <mat-error *ngIf="marketplaceForm.get('productName')?.hasError('required')">Product name is required</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Product Category</mat-label>
-          <mat-icon matPrefix>category</mat-icon>
-          <mat-select formControlName="productCategory" required>
-            <mat-option value="Food&Treats">Food & Treats</mat-option>
-            <mat-option value="Toys">Toys</mat-option>
-            <mat-option value="Collars, Leashes, & Harnesses">Collars, Leashes & Harnesses</mat-option>
-            <mat-option value="Grooming Supplies">Grooming Supplies</mat-option>
-            <mat-option value="Feeding & Watering Supplies">Feeding & Watering Supplies</mat-option>
-            <mat-option value="Health & Wellness Products">Health & Wellness Products</mat-option>
-            <mat-option value="ID Tags & Accessories">ID Tags & Accessories</mat-option>
-            <mat-option value="Travel Accessories">Travel Accessories</mat-option>
-          </mat-select>
-          <mat-error *ngIf="marketplaceForm.get('productCategory')?.hasError('required')">Category is required</mat-error>
-        </mat-form-field>
-      </div>
-
-      <!-- Section: Pricing & Stock -->
-      <div class="section-label">
-        <mat-icon>sell</mat-icon>
-        <span>Pricing & Stock</span>
-      </div>
-
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Price (INR)</mat-label>
-          <mat-icon matPrefix>currency_rupee</mat-icon>
-          <input matInput type="number" placeholder="e.g. 499" min="0"
-            formControlName="productPrice" required />
-          <mat-error *ngIf="marketplaceForm.get('productPrice')?.hasError('required')">Price is required</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Stock Quantity</mat-label>
-          <mat-icon matPrefix>warehouse</mat-icon>
-          <input matInput type="number" placeholder="e.g. 100" min="0"
-            formControlName="productStock" required />
-          <mat-hint>Units available in stock</mat-hint>
-          <mat-error *ngIf="marketplaceForm.get('productStock')?.hasError('required')">Stock is required</mat-error>
-        </mat-form-field>
-      </div>
-
-      <!-- Section: Description -->
-      <div class="section-label">
-        <mat-icon>description</mat-icon>
-        <span>Description</span>
-      </div>
-
-      <mat-form-field appearance="outline" class="field-full desc-field">
-        <mat-label>Product Description</mat-label>
-        <mat-icon matPrefix>notes</mat-icon>
-        <textarea matInput rows="4" placeholder="Describe your product in detail..."
-          formControlName="productDescription" required></textarea>
-        <mat-error *ngIf="marketplaceForm.get('productDescription')?.hasError('required')">Description is required</mat-error>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Product Name</mat-label>
+        <mat-icon matPrefix>label</mat-icon>
+        <input matInput placeholder="e.g. Premium Dog Food" formControlName="productName" required />
+        <mat-error *ngIf="marketplaceForm.get('productName')?.hasError('required')">Product name is required</mat-error>
       </mat-form-field>
 
-      <!-- Section: Images -->
-      <div class="section-label">
-        <mat-icon>photo_library</mat-icon>
-        <span>Product Images</span>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Product Category</mat-label>
+        <mat-icon matPrefix>category</mat-icon>
+        <mat-select formControlName="productCategory" required>
+          <mat-option value="Food&Treats">Food & Treats</mat-option>
+          <mat-option value="Toys">Toys</mat-option>
+          <mat-option value="Collars, Leashes, & Harnesses">Collars, Leashes & Harnesses</mat-option>
+          <mat-option value="Grooming Supplies">Grooming Supplies</mat-option>
+          <mat-option value="Feeding & Watering Supplies">Feeding & Watering Supplies</mat-option>
+          <mat-option value="Health & Wellness Products">Health & Wellness Products</mat-option>
+          <mat-option value="ID Tags & Accessories">ID Tags & Accessories</mat-option>
+          <mat-option value="Travel Accessories">Travel Accessories</mat-option>
+        </mat-select>
+        <mat-error *ngIf="marketplaceForm.get('productCategory')?.hasError('required')">Category is required</mat-error>
+      </mat-form-field>
+    </div>
 
-      <div class="upload-zone" (click)="fileInput.click()" [class.has-files]="selectedFiles.length > 0">
-        <input type="file" (change)="onFileChange($event)" multiple #fileInput hidden />
-        <div class="upload-content" *ngIf="selectedFiles.length === 0">
-          <mat-icon class="upload-icon">cloud_upload</mat-icon>
-          <p class="upload-title">Click to upload product images</p>
-          <p class="upload-sub">JPG, PNG, WEBP · Max 5 images</p>
-          <p class="upload-sub">Cloudinary tip: keep each image under 1024 KB for faster uploads.</p>
-        </div>
-        <div class="upload-content" *ngIf="selectedFiles.length > 0">
-          <mat-icon class="upload-icon uploaded">check_circle</mat-icon>
-          <p class="upload-title">{{ selectedFiles.length }} image(s) selected</p>
-          <p class="upload-sub">Click to change selection</p>
-          <p class="upload-sub">Cloudinary tip: keep each image under 1024 KB for faster uploads.</p>
-        </div>
-      </div>
+    <!-- Section: Pricing & Stock -->
+    <div class="section-label">
+      <mat-icon>sell</mat-icon>
+      <span>Pricing & Stock</span>
+    </div>
 
-      <div class="warn-msg" *ngIf="selectedFiles.length >= 5">
-        <mat-icon>warning</mat-icon>
-        Maximum 5 images allowed.
-      </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Price (INR)</mat-label>
+        <mat-icon matPrefix>currency_rupee</mat-icon>
+        <input matInput type="number" placeholder="e.g. 499" min="0"
+          formControlName="productPrice" required />
+        <mat-error *ngIf="marketplaceForm.get('productPrice')?.hasError('required')">Price is required</mat-error>
+      </mat-form-field>
 
-      <!-- Image Previews -->
-      <div class="preview-strip" *ngIf="selectedFiles.length > 0">
-        <div class="preview-item" *ngFor="let file of selectedFiles">
-          <img [src]="file.preview" alt="preview" />
-          <span class="preview-name">{{ file.file.name | slice:0:10 }}...</span>
-        </div>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Stock Quantity</mat-label>
+        <mat-icon matPrefix>warehouse</mat-icon>
+        <input matInput type="number" placeholder="e.g. 100" min="0"
+          formControlName="productStock" required />
+        <mat-hint>Units available in stock</mat-hint>
+        <mat-error *ngIf="marketplaceForm.get('productStock')?.hasError('required')">Stock is required</mat-error>
+      </mat-form-field>
+    </div>
 
-      <!-- Submit -->
-      <div class="form-actions">
-        <button mat-raised-button type="submit" class="submit-btn"
-          [disabled]="marketplaceForm.invalid || isSubmitting">
-          <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
-          <span>{{ isSubmitting ? 'Submitting...' : 'Submit Product' }}</span>
-        </button>
-      </div>
+    <!-- Section: Description -->
+    <div class="section-label">
+      <mat-icon>description</mat-icon>
+      <span>Description</span>
+    </div>
 
-    </form>
-  </div>
+    <mat-form-field appearance="outline" class="field-full desc-field">
+      <mat-label>Product Description</mat-label>
+      <mat-icon matPrefix>notes</mat-icon>
+      <textarea matInput rows="4" placeholder="Describe your product in detail..."
+        formControlName="productDescription" required></textarea>
+      <mat-error *ngIf="marketplaceForm.get('productDescription')?.hasError('required')">Description is required</mat-error>
+    </mat-form-field>
+
+    <!-- Section: Images -->
+    <div class="section-label">
+      <mat-icon>photo_library</mat-icon>
+      <span>Product Images</span>
+    </div>
+
+    <app-listing-gallery [images]="images"></app-listing-gallery>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button mat-raised-button type="submit" class="submit-btn"
+        [disabled]="marketplaceForm.invalid || !images.ready || isSubmitting">
+        <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
+        <span>{{ isSubmitting ? 'Submitting...' : 'Add Product' }}</span>
+      </button>
+    </div>
+
+  </form>
+  <app-listing-preview kind="product" [form]="marketplaceForm" [images]="images"></app-listing-preview>
 </div>

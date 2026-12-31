@@ -26,6 +26,7 @@ select {flex:1}
 option {color:#111}
 main:not(:has(app-dashboard)) {
   overflow: auto;
+  min-width: 0;
   color: #f7f7ff;
   color-scheme: dark;
   --admin-accent: color-mix(in srgb, var(--b) 32%, white);
@@ -63,3 +64,5 @@ main:not(:has(app-dashboard)) {
   strong {font-size:15px;gap:4px}
   button,select {padding:5px}
 }
+
+main:has(app-admin-marketplace, app-admin-adoption, app-admin-course) { overflow: visible; }

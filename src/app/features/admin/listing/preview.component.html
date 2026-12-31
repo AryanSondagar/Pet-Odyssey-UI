@@ -1,0 +1,56 @@
+<section [class.expanded]="expanded" *ngIf="form.value as v">
+  <h2><i></i> Live preview <mat-icon>visibility</mat-icon></h2>
+  <button type="button" class="toggle" [attr.aria-expanded]="expanded" (click)="expanded = !expanded">
+    <i></i> Live preview <mat-icon>{{expanded ? 'expand_less' : 'expand_more'}}</mat-icon>
+  </button>
+  <div class="content">
+    <ng-container *ngIf="images as gallery">
+      <div class="photo">
+        <img *ngIf="gallery.items[gallery.active] as item; else empty" [src]="item.preview"
+          [alt]="v.productName || v.petName || 'Listing photo'">
+        <ng-template #empty>
+          <mat-icon>{{kind === 'pet' ? 'pets' : 'photo_camera'}}</mat-icon>
+          <p>Add a photo to preview it here</p>
+        </ng-template>
+        <div class="dots" *ngIf="gallery.items.length > 1">
+          <button type="button" *ngFor="let item of gallery.items; index as j"
+            [attr.aria-label]="'Show photo ' + (j + 1)" [attr.aria-pressed]="gallery.active === j"
+            (click)="gallery.active = j"></button>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container [ngSwitch]="kind">
+      <ng-container *ngSwitchCase="'product'">
+        <span class="tag">{{v.productCategory === 'Food&Treats' ? 'Food & Treats' : v.productCategory || 'Product category'}}</span>
+        <h3>{{v.productName || 'Product name'}}</h3>
+        <p *ngIf="v.productDescription" class="description">{{v.productDescription}}</p>
+      </ng-container>
+      <ng-container *ngSwitchCase="'pet'">
+        <span class="tag">{{v.petCategory || 'Pet category'}}</span>
+        <h3>{{v.petName || 'Pet name'}}</h3>
+        <p>{{v.petBreed || 'Breed'}} <ng-container *ngIf="form.controls['petAge'].valid">· {{v.petAge}} {{v.petAge === 1 ? 'month' : 'months'}}</ng-container></p>
+      </ng-container>
+      <ng-container *ngSwitchCase="'course'">
+        <div class="date"><mat-icon>event</mat-icon>
+          {{form.controls['courseDate'].valid ? (v.courseDate | date:'EEE, d MMM y') : 'Choose a course date'}}
+        </div>
+        <h3>{{v.category || 'Course category'}}</h3>
+        <p>{{v.city || 'City'}}, {{v.state || 'State'}}</p>
+        <div class="slots">
+          <span class="tag" *ngFor="let slot of slots">{{slot}}</span>
+          <p *ngIf="!slots.length">Add a time slot to show the schedule</p>
+        </div>
+      </ng-container>
+    </ng-container>
+    <div class="price">
+      <strong>{{price == null ? '₹ —' : (price | currency:'INR':'symbol':'1.0-2')}}</strong>
+      <span *ngIf="kind === 'product' && form.controls['productStock'].valid">{{v.productStock === 0 ? 'Out of stock' : v.productStock + ' in stock'}}</span>
+    </div>
+  </div>
+</section>
+<section *ngIf="{percent: completion} as progress">
+  <h2>Listing completeness <b>{{progress.percent}}%</b></h2>
+  <progress aria-label="Listing completeness" max="100" [value]="progress.percent"></progress>
+  <p>{{progress.percent === 100 ? 'All required fields completed' :
+    form.invalid ? 'Complete the required fields' : images ? 'Add at least ' + images.minimum + (images.minimum === 1 ? ' image' : ' images') : 'Add a time slot'}}</p>
+</section>

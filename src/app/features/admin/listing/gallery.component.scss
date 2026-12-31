@@ -1,0 +1,13 @@
+.gallery {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr)); gap:12px}
+.gallery div {position:relative}
+button {font:inherit;color:inherit;cursor:pointer;border:none;border-radius:12px;display:grid;place-items:center}
+.thumb, .add {width:100%;height:clamp(96px,12vh,142px);background:var(--admin-tint);overflow:hidden}
+.thumb[aria-pressed=true] {outline:2px solid var(--accent);outline-offset:2px}
+img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.remove {position:absolute;top:6px;right:6px;background:#0c1634de;border:1px solid #ffffff96;border-radius:50%;padding:4px}
+.remove mat-icon {font-size:18px;width:18px;height:18px}
+.add {align-content:center;gap:8px;border:1px dashed var(--accent);font-size:14px}
+.add mat-icon {color:var(--accent);font-size:34px;width:34px;height:34px}
+.add:hover {background:#ffffff22}
+small {display:block;color:var(--admin-muted);margin-top:10px}
+[role=alert] {color:#ffb6c1}

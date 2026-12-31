@@ -1,3 +1,5 @@
+import { GalleryComponent } from './listing/gallery.component';
+import { PreviewComponent } from './listing/preview.component';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -42,6 +44,8 @@ import { TopWidgetsComponent } from './dashboard/top-widgets/top-widgets.compone
 
 @NgModule({
   declarations: [
+    GalleryComponent,
+    PreviewComponent,
     AdminComponent,
     DashboardComponent,
     TopWidgetsComponent,

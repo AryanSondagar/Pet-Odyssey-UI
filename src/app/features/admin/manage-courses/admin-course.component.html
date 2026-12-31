@@ -1,4 +1,4 @@
-<div class="page-wrapper">
+<div class="page-wrapper course">
   <div class="loading-overlay" *ngIf="isSubmitting" aria-live="polite" aria-busy="true">
     <div class="loading-card">
       <span class="loading-spinner"></span>
@@ -6,156 +6,147 @@
     </div>
   </div>
 
-  <div class="form-container">
+  <header>
+    <p>Pet Odyssey &nbsp;/&nbsp; Courses</p>
+    <h1>Add course</h1>
+  </header>
 
-    <!-- Header -->
-    <div class="form-header">
-      <div class="header-icon">
-        <mat-icon>school</mat-icon>
-      </div>
-      <div class="header-text">
-        <h1>Add Pet Course</h1>
-        <p>Fill in the details to create a new training course</p>
-      </div>
+  <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+
+    <!-- Section: Location -->
+    <div class="section-label">
+      <mat-icon>location_on</mat-icon>
+      <span>Location</span>
     </div>
 
-    <!-- Scrollable Form Body -->
-    <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
-
-      <!-- Section: Location -->
-      <div class="section-label">
-        <mat-icon>location_on</mat-icon>
-        <span>Location</span>
-      </div>
-
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>City</mat-label>
-          <mat-icon matPrefix>location_city</mat-icon>
-          <input matInput placeholder="e.g. Mumbai" formControlName="city" required />
-          <mat-error *ngIf="courseForm.get('city')?.hasError('required')">City is required</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>State</mat-label>
-          <mat-icon matPrefix>map</mat-icon>
-          <input matInput placeholder="e.g. Maharashtra" formControlName="state" required />
-          <mat-error *ngIf="courseForm.get('state')?.hasError('required')">State is required</mat-error>
-        </mat-form-field>
-      </div>
-
-      <!-- Section: Course Info -->
-      <div class="section-label">
-        <mat-icon>menu_book</mat-icon>
-        <span>Course Information</span>
-      </div>
-
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Course Category</mat-label>
-          <mat-icon matPrefix>category</mat-icon>
-          <mat-select formControlName="category" required>
-            <mat-option value="Without Dog (Observe)">Without Dog (Observe)</mat-option>
-            <mat-option value="Group Seminar">Group Seminar</mat-option>
-            <mat-option value="Private Training">Private Training</mat-option>
-          </mat-select>
-          <mat-error *ngIf="courseForm.get('category')?.hasError('required')">Category is required</mat-error>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="field-full">
-          <mat-label>Price (INR)</mat-label>
-          <mat-icon matPrefix>currency_rupee</mat-icon>
-          <input type="number" matInput placeholder="e.g. 2500" formControlName="price" required />
-          <mat-error *ngIf="courseForm.get('price')?.hasError('required')">Price is required</mat-error>
-        </mat-form-field>
-      </div>
-
-      <mat-form-field appearance="outline" class="field-full date-field">
-        <mat-label>Course Date</mat-label>
-        <mat-icon matPrefix>event</mat-icon>
-        <input matInput [matDatepicker]="picker" formControlName="courseDate" />
-        <mat-hint>MM/DD/YYYY</mat-hint>
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>City</mat-label>
+        <mat-icon matPrefix>location_city</mat-icon>
+        <input matInput placeholder="e.g. Mumbai" formControlName="city" required />
+        <mat-error *ngIf="courseForm.get('city')?.hasError('required')">City is required</mat-error>
       </mat-form-field>
 
-      <!-- Section: Time Slots -->
-      <div class="section-label">
-        <mat-icon>schedule</mat-icon>
-        <span>Time Slots</span>
-      </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>State</mat-label>
+        <mat-icon matPrefix>map</mat-icon>
+        <input matInput placeholder="e.g. Maharashtra" formControlName="state" required />
+        <mat-error *ngIf="courseForm.get('state')?.hasError('required')">State is required</mat-error>
+      </mat-form-field>
+    </div>
 
-      <div class="timeslot-card" formGroupName="TimeSlot">
+    <!-- Section: Course Info -->
+    <div class="section-label">
+      <mat-icon>menu_book</mat-icon>
+      <span>Course Information</span>
+    </div>
 
-        <!-- Time Display -->
-        <div class="time-display-row">
-          <div class="time-badge">
-            <mat-icon>access_time</mat-icon>
-            <span class="time-value">{{ formattedHours }} : {{ minutes?.value | number: '2.0' }}</span>
-            <button type="button" class="meridian-btn" (click)="toggleMeridian()">
-              {{ meridian?.value }}
-            </button>
-          </div>
-        </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Course Category</mat-label>
+        <mat-icon matPrefix>category</mat-icon>
+        <mat-select formControlName="category" required>
+          <mat-option value="Without Dog (Observe)">Without Dog (Observe)</mat-option>
+          <mat-option value="Group Seminar">Group Seminar</mat-option>
+          <mat-option value="Private Training">Private Training</mat-option>
+        </mat-select>
+        <mat-error *ngIf="courseForm.get('category')?.hasError('required')">Category is required</mat-error>
+      </mat-form-field>
 
-        <!-- Sliders -->
-        <div class="slider-row">
-          <label class="slider-label">
-            <mat-icon>hourglass_top</mat-icon> Hours
-          </label>
-          <mat-slider min="1" max="12" step="1" class="custom-slider">
-            <input matSliderThumb formControlName="hours" />
-          </mat-slider>
-          <span class="slider-val">{{ courseForm.get('TimeSlot.hours')?.value }}</span>
-        </div>
+      <mat-form-field appearance="outline" class="field-full">
+        <mat-label>Price (INR)</mat-label>
+        <mat-icon matPrefix>currency_rupee</mat-icon>
+        <input type="number" matInput placeholder="e.g. 2500" formControlName="price" required />
+        <mat-error *ngIf="courseForm.get('price')?.hasError('required')">Price is required</mat-error>
+      </mat-form-field>
+    </div>
 
-        <div class="slider-row">
-          <label class="slider-label">
-            <mat-icon>hourglass_bottom</mat-icon> Minutes
-          </label>
-          <mat-slider min="0" max="59" step="1" class="custom-slider">
-            <input matSliderThumb formControlName="minutes" />
-          </mat-slider>
-          <span class="slider-val">{{ minutes?.value | number: '2.0' }}</span>
-        </div>
+    <mat-form-field appearance="outline" class="field-full date-field">
+      <mat-label>Course Date</mat-label>
+      <mat-icon matPrefix>event</mat-icon>
+      <input matInput [matDatepicker]="picker" formControlName="courseDate" />
+      <mat-hint>MM/DD/YYYY</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
 
-        <div class="slot-action-row">
-          <div class="warn-msg" *ngIf="slots.length >= maxSlots">
-            <mat-icon>warning</mat-icon>
-            Maximum of {{ maxSlots }} slots reached
-          </div>
-          <button type="button" mat-raised-button class="add-slot-btn"
-            (click)="addSlot()" [disabled]="slots.length >= maxSlots">
-            <mat-icon>add_circle</mat-icon> Add Slot
+    <!-- Section: Time Slots -->
+    <div class="section-label">
+      <mat-icon>schedule</mat-icon>
+      <span>Time Slots</span>
+    </div>
+
+    <div class="timeslot-card" formGroupName="TimeSlot">
+
+      <!-- Time Display -->
+      <div class="time-display-row">
+        <div class="time-badge">
+          <mat-icon>access_time</mat-icon>
+          <span class="time-value">{{ formattedHours }} : {{ minutes?.value | number: '2.0' }}</span>
+          <button type="button" class="meridian-btn" (click)="toggleMeridian()">
+            {{ meridian?.value }}
           </button>
         </div>
-
       </div>
 
-      <!-- Slot Preview -->
-      <div class="slot-preview" *ngIf="slots.length > 0">
-        <div class="slot-chip" *ngFor="let slot of slots; let i = index">
-          <mat-icon>schedule</mat-icon>
-          <span>{{ slot }}</span>
-          <button mat-icon-button class="remove-slot" (click)="removeSlot(i)" type="button">
-            <mat-icon>cancel</mat-icon>
-          </button>
+      <!-- Sliders -->
+      <div class="slider-row">
+        <label class="slider-label">
+          <mat-icon>hourglass_top</mat-icon> Hours
+        </label>
+        <mat-slider min="1" max="12" step="1" class="custom-slider">
+          <input matSliderThumb aria-label="Hours" formControlName="hours" />
+        </mat-slider>
+        <span class="slider-val">{{ courseForm.get('TimeSlot.hours')?.value }}</span>
+      </div>
+
+      <div class="slider-row">
+        <label class="slider-label">
+          <mat-icon>hourglass_bottom</mat-icon> Minutes
+        </label>
+        <mat-slider min="0" max="59" step="1" class="custom-slider">
+          <input matSliderThumb aria-label="Minutes" formControlName="minutes" />
+        </mat-slider>
+        <span class="slider-val">{{ minutes?.value | number: '2.0' }}</span>
+      </div>
+
+      <div class="slot-action-row">
+        <div class="warn-msg" *ngIf="slots.length >= maxSlots">
+          <mat-icon>warning</mat-icon>
+          Maximum of {{ maxSlots }} slots reached
         </div>
-      </div>
-
-      <div class="no-slot-text" *ngIf="slots.length === 0">
-        <mat-icon>info</mat-icon> No time slots added yet
-      </div>
-
-      <!-- Submit -->
-      <div class="form-actions">
-        <button mat-raised-button type="submit" class="submit-btn"
-          [disabled]="courseForm.invalid || slots.length === 0 || isSubmitting">
-          <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
-          <span>{{ isSubmitting ? 'Submitting...' : 'Submit Course' }}</span>
+        <button type="button" mat-raised-button class="add-slot-btn"
+          (click)="addSlot()" [disabled]="slots.length >= maxSlots">
+          <mat-icon>add_circle</mat-icon> Add Slot
         </button>
       </div>
 
-    </form>
-  </div>
+    </div>
+
+    <!-- Slot Preview -->
+    <div class="slot-preview" *ngIf="slots.length > 0">
+      <div class="slot-chip" *ngFor="let slot of slots; let i = index">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ slot }}</span>
+        <button mat-icon-button class="remove-slot" [attr.aria-label]="'Remove slot ' + slot" (click)="removeSlot(i)" type="button">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="no-slot-text" *ngIf="slots.length === 0">
+      <mat-icon>info</mat-icon> No time slots added yet
+    </div>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button mat-raised-button type="submit" class="submit-btn"
+        [disabled]="courseForm.invalid || slots.length === 0 || isSubmitting">
+        <mat-icon *ngIf="!isSubmitting">check_circle</mat-icon>
+        <span>{{ isSubmitting ? 'Submitting...' : 'Add Course' }}</span>
+      </button>
+    </div>
+
+  </form>
+  <app-listing-preview kind="course" [form]="courseForm" [slots]="slots"></app-listing-preview>
 </div>

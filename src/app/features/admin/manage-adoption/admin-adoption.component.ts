@@ -1,4 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ListingImages } from '../listing/listing-images';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 
@@ -18,8 +19,7 @@ export class AdminAdoptionComponent implements OnInit {
   adoptionForm!: FormGroup
   isSubmitting = false;
 
-  selectedFiles: { file: File, preview: string }[] = [];
-  @ViewChild('fileInput') fileInput!: ElementRef;
+  readonly images = new ListingImages(3);
   constructor(private adoptionService: AdminAdoptionService, private alert: AlertService ,  private fb: FormBuilder) {
   }
 
@@ -33,21 +33,8 @@ export class AdminAdoptionComponent implements OnInit {
       owner_MobileNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
     });
   }
-  onFileSelected(event: any) {
-    if (event.target.files) {
-      const files = Array.from(event.target.files as FileList).slice(0, 5);
-      this.selectedFiles = [];
-      for (let file of files) {
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.selectedFiles.push({ file, preview: e.target.result });
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-  }
   submitForm() {
-    if (this.adoptionForm.invalid || this.isSubmitting) return;
+    if (this.adoptionForm.invalid || !this.images.ready || this.isSubmitting) return;
     this.isSubmitting = true;
 
     const newProduct: AdoptionForm = {
@@ -58,19 +45,15 @@ export class AdminAdoptionComponent implements OnInit {
       petAge: this.adoptionForm.get('petAge')?.value,
       petSellingPrice: this.adoptionForm.get('petsellingprice')?.value,
       ownerMobileNumber: this.adoptionForm.get('owner_MobileNumber')?.value,
-      petImages: this.selectedFiles.map(f => f.file)   // take only File objects
+      petImages: this.images.items.map(f => f.file)   // take only File objects
     };
     this.adoptionService.addAdoptionPet(newProduct).subscribe({
       next: (res) => {
         this.alert.ShowSuccess('Adoption Form Submitted Successfully!');
         this.adoptionForm.reset();
-        this.selectedFiles = [];
+        this.images.clear();
         this.isSubmitting = false;
 
-        // Reset file input element
-        if (this.fileInput) {
-          this.fileInput.nativeElement.value = '';
-        }
       },
       error: (err) => {
         console.error(err);

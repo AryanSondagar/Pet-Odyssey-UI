@@ -1,3 +1,4 @@
+import { ListingImages } from '../listing/listing-images';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MarketplaceForm } from '@shared/models/marketplace.model';
@@ -12,7 +13,7 @@ import { AlertService } from '@core/services/alert.service';
 export class AdminMarketplaceComponent implements OnInit {
 
   marketplaceForm!: FormGroup;
-  selectedFiles: { file: File, preview: string }[] = [];
+  readonly images = new ListingImages(1);
   isSubmitting = false;
 
   constructor(
@@ -27,26 +28,13 @@ export class AdminMarketplaceComponent implements OnInit {
       productCategory: ['', Validators.required],
       productPrice: [null, Validators.required],
       productStock: [null, Validators.required],
-      productDescription: ['']
+      productDescription: ['', Validators.required]
     });
   }
 
-  onFileChange(event: any) {
-    if (event.target.files) {
-      const files = Array.from(event.target.files as FileList).slice(0, 5);
-      this.selectedFiles = [];
-      for (let file of files) {
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.selectedFiles.push({ file, preview: e.target.result });
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-  }
 
   onSubmit() {
-    if (this.marketplaceForm.invalid || this.isSubmitting) return;
+    if (this.marketplaceForm.invalid || !this.images.ready || this.isSubmitting) return;
     this.isSubmitting = true;
 
     const newProduct: MarketplaceForm = {
@@ -56,14 +44,14 @@ export class AdminMarketplaceComponent implements OnInit {
       productPrice: this.marketplaceForm.get('productPrice')?.value,
       productStock: this.marketplaceForm.get('productStock')?.value,
       productDescription: this.marketplaceForm.get('productDescription')?.value,
-      images: this.selectedFiles.map(f => f.file)
+      images: this.images.items.map(f => f.file)
     };
 
     this.marketplaceService.addProduct(newProduct).subscribe({
       next: () => {
         this.alert.ShowSuccess('Product added successfully!');
         this.marketplaceForm.reset();
-        this.selectedFiles = [];
+        this.images.clear();
         this.isSubmitting = false;
       },
       error: err => {
