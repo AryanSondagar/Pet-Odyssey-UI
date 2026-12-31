@@ -10,11 +10,15 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const apiUrl = environment.apiUrl.replace(/\/$/, '');
-    if (!req.url.startsWith(apiUrl)) {
+    if (!req.url.startsWith(apiUrl + '/api/')) {
       return next.handle(req);
     }
 
-    const credentialledRequest = req.clone({ withCredentials: true });
+    // Netlify proxies API calls so session and CSRF cookies stay first-party.
+    const credentialledRequest = req.clone({
+      url: environment.production ? req.url.slice(apiUrl.length) : req.url,
+      withCredentials: true
+    });
     const isAuthEndpoint = /\/api\/auth\/(login|register|refresh|logout|forgot-password|reset-password)$/.test(req.url);
     const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
 

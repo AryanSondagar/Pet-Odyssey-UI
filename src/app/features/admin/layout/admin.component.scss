@@ -24,7 +24,35 @@ a:hover,button:hover,select {background:#ffffff12}
 footer {margin-top:auto;padding-top:20px}
 select {flex:1}
 option {color:#111}
-main:not(:has(app-dashboard)) {background:#f6f7fb;color:#202234;border-radius:20px;overflow:auto}
+main:not(:has(app-dashboard)) {
+  overflow: auto;
+  color: #f7f7ff;
+  color-scheme: dark;
+  --admin-accent: color-mix(in srgb, var(--b) 32%, white);
+  --admin-muted: #d1d7eb;
+  --admin-line: #ffffff38;
+  --admin-tint: #ffffff13;
+  --admin-panel: linear-gradient(135deg, #ffffff14, #ffffff05), #080f274a;
+  --admin-dialog: linear-gradient(135deg, color-mix(in srgb, var(--a) 32%, #10152b), #10152b);
+  --admin-action: color-mix(in srgb, var(--a) 68%, #1a2241);
+  --admin-hover: color-mix(in srgb, var(--a) 78%, #343b68);
+
+  --mat-table-background-color: transparent;
+  --mat-table-row-item-label-text-color: #f7f7ff;
+  --mat-paginator-container-background-color: #080f272b;
+  --mat-paginator-container-text-color: #eff3ff;
+  --mat-paginator-enabled-icon-color: #eff3ff;
+  --mat-paginator-disabled-icon-color: #ffffff60;
+  --mat-select-enabled-trigger-text-color: #f7f7ff;
+  --mat-select-enabled-arrow-color: var(--admin-muted);
+  --mat-select-focused-arrow-color: var(--admin-accent);
+  --mat-select-placeholder-text-color: var(--admin-muted);
+  --mat-datepicker-toggle-icon-color: var(--admin-accent);
+  --mat-form-field-error-text-color: #ffb6c1;
+  --mdc-outlined-text-field-caret-color: var(--admin-accent);
+  --mdc-outlined-text-field-input-text-placeholder-color: var(--admin-muted);
+  --mdc-outlined-text-field-input-text-color: #fff;
+}
 @media(max-width:850px){
   .shell {display:block;padding:10px}
   aside {position:static;height:auto;display:grid;grid-template-columns:1fr auto;margin-bottom:18px;padding:8px}

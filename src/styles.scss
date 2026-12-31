@@ -245,3 +245,33 @@ body.dark-theme .tr-wave-top path,
 body.dark-theme .tr-wave-bot path {
   fill: #0a1510 !important;
 }
+
+// Material mounts these popups outside the admin component.
+body:has(app-admin) .cdk-overlay-container {
+  --mat-select-panel-background-color: #19243f;
+  --mat-autocomplete-background-color: #19243f;
+  --mat-option-label-text-color: #f7f7ff;
+  --mat-option-selected-state-label-text-color: #a9fff4;
+  --mat-option-selected-state-layer-color: #63e6df1a;
+  --mat-option-hover-state-layer-color: #ffffff12;
+  --mat-option-focus-state-layer-color: #ffffff24;
+  --mat-datepicker-calendar-container-background-color: #19243f;
+  --mat-datepicker-calendar-container-text-color: #f7f7ff;
+  --mat-datepicker-calendar-date-text-color: #f7f7ff;
+  --mat-datepicker-calendar-header-text-color: #d1d7eb;
+  --mat-datepicker-calendar-body-label-text-color: #d1d7eb;
+  --mat-datepicker-calendar-period-button-text-color: #f7f7ff;
+  --mat-datepicker-calendar-period-button-icon-color: #d1d7eb;
+  --mat-datepicker-calendar-navigation-button-icon-color: #d1d7eb;
+  --mat-datepicker-calendar-date-disabled-state-text-color: #ffffff63;
+  --mat-datepicker-calendar-date-today-outline-color: #63e6df;
+  --mat-datepicker-calendar-date-hover-state-background-color: #ffffff18;
+  --mat-datepicker-calendar-date-focus-state-background-color: #ffffff26;
+  --mat-datepicker-calendar-date-selected-state-background-color: #63e6df;
+  --mat-datepicker-calendar-date-selected-state-text-color: #10152b;
+}
+
+app-admin ::selection {
+  background: #b6adff;
+  color: #10152b;
+}
